@@ -260,6 +260,10 @@ class _EntryEditorScreenState extends ConsumerState<EntryEditorScreen> {
                   ChoiceChip(
                     avatar: Icon(categoryIcon(c.iconKey), size: 18),
                     showCheckmark: false,
+                    // An outline too, so the choice does not rely on a tint.
+                    side: c.id == _categoryId
+                        ? BorderSide(color: theme.colorScheme.primary, width: 2)
+                        : null,
                     label: Text(c.name),
                     selected: c.id == _categoryId,
                     onSelected: (_) => setState(() {
