@@ -40,6 +40,7 @@ class GoalRepository {
             ..where((e) => e.goalId.equals(goalId))
             ..orderBy([
               (e) => OrderingTerm.desc(e.occurredAtUtc),
+              (e) => OrderingTerm.desc(e.createdAtUtc),
               (e) => OrderingTerm.desc(e.id),
             ]))
           .watch();

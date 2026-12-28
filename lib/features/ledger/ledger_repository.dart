@@ -161,6 +161,7 @@ class LedgerRepository {
       ..orderBy([
         OrderingTerm.desc(_db.transactions.localDate),
         OrderingTerm.desc(_db.transactions.occurredAtUtc),
+        OrderingTerm.desc(_db.transactions.createdAtUtc),
         OrderingTerm.desc(_db.transactions.id),
       ]);
     if (limit != null) query.limit(limit);
