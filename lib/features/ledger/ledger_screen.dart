@@ -65,6 +65,12 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    ref.listen(todayProvider, (_, today) {
+      final kind = _filter.period?.kind;
+      if (kind != null) {
+        _apply(_filter.copyWith(period: () => Period.containing(kind, today)));
+      }
+    });
     final result = ref.watch(entriesProvider((_filter, _limit)));
     if (result.hasValue) _rows = result.value;
     final rows = _rows;
@@ -103,7 +109,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
 
   Widget _list(AppLocalizations t, List<LedgerRow> rows) {
     final currency = ref.watch(currencyProvider);
-    final now = DateTime.now();
+    final now = ref.watch(todayProvider);
     final theme = Theme.of(context);
     return NotificationListener<ScrollEndNotification>(
       onNotification: (n) {
@@ -113,6 +119,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
         return false;
       },
       child: CustomScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: Space.lg),

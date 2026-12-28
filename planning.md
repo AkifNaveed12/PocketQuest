@@ -150,6 +150,7 @@ Do not generate empty layers just to satisfy folder names. Start small, split wh
 | path_provider / path | 2.1.6 / 1.9.1 | App-private file locations | None |
 | flutter_secure_storage | 11.2.0 | Holds the database key in Android Keystore-backed storage | None |
 | local_auth | 3.0.4 | App lock with the phone's own credential | USE_BIOMETRIC |
+| clock | 1.1.2 | Lets tests move past midnight | None |
 | cryptography | 2.9.0 | Argon2id and AES-GCM for the encrypted backup file | None |
 | file_picker | 13.6.3 | User picks a backup file to restore | System picker, no storage permission |
 | url_launcher | 6.3.3 | Opens the policy and support links in the browser | None |

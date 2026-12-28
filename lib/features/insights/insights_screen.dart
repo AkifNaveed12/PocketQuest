@@ -29,6 +29,13 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    ref.listen(todayProvider, (before, today) {
+      // Follows the calendar only while showing the current period.
+      if (before != null &&
+          _period == Period.containing(_period.kind, before)) {
+        setState(() => _period = Period.containing(_period.kind, today));
+      }
+    });
     final currency = ref.watch(currencyProvider);
     final filter = LedgerFilter(period: _period);
     final key = (_period, _type);

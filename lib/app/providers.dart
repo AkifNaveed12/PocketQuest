@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:clock/clock.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/calendar.dart';
@@ -21,6 +25,19 @@ final databaseProvider = Provider<AppDatabase>(
 final eraseProvider = Provider<Future<void> Function()>(
   (_) => throw StateError('Ledger is not open'),
 );
+
+/// The phone's current day. Moves on at midnight, and on return to an app left open overnight.
+final todayProvider = Provider<DateTime>((ref) {
+  final now = clock.now(); // tests can move this one
+  final midnight = DateTime(now.year, now.month, now.day + 1);
+  final timer = Timer(midnight.difference(now), ref.invalidateSelf);
+  final lifecycle = AppLifecycleListener(onResume: ref.invalidateSelf);
+  ref.onDispose(() {
+    timer.cancel();
+    lifecycle.dispose();
+  });
+  return DateTime(now.year, now.month, now.day);
+});
 
 final settingsRepositoryProvider = Provider(
   (ref) => SettingsRepository(ref.watch(databaseProvider)),
@@ -105,7 +122,8 @@ final xpProvider = StreamProvider(
   (ref) => ref.watch(questRepositoryProvider).watchXp(),
 );
 final habitsProvider = StreamProvider.autoDispose(
-  (ref) => ref.watch(questRepositoryProvider).watchHabits(DateTime.now()),
+  (ref) =>
+      ref.watch(questRepositoryProvider).watchHabits(ref.watch(todayProvider)),
 );
 final milestonesProvider = StreamProvider.autoDispose(
   (ref) => ref.watch(questRepositoryProvider).watchMilestones(),
