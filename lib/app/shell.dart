@@ -35,7 +35,16 @@ class AppShell extends ConsumerWidget {
   void _add(BuildContext context) => context.push('/transactions/new');
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) => PopScope(
+    // Back returns to Home first, then leaves the app.
+    canPop: shell.currentIndex == 0,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) shell.goBranch(0);
+    },
+    child: _tabs(context, ref),
+  );
+
+  Widget _tabs(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
     final tabs = [
       (Icons.home_outlined, Icons.home, t.navHome),
