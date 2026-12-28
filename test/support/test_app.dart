@@ -6,6 +6,7 @@ import 'package:pocketquest/app/app.dart';
 import 'package:pocketquest/core/database/app_database.dart';
 import 'package:pocketquest/core/database/tables.dart';
 import 'package:pocketquest/core/money.dart';
+import 'package:pocketquest/features/lock/lock_controller.dart';
 import 'package:pocketquest/features/ledger/ledger_repository.dart';
 import 'package:pocketquest/features/settings/settings_repository.dart';
 
@@ -29,6 +30,9 @@ Future<AppDatabase> pumpApp(
   bool ready = true,
   bool? ageDone,
   Future<void> Function(LedgerRepository ledger)? seed,
+  Future<void> Function(AppDatabase db)? setup,
+  Authenticate? authenticate,
+  Future<void> Function()? onErase,
 }) async {
   tester.view
     ..physicalSize = size
@@ -50,7 +54,7 @@ Future<AppDatabase> pumpApp(
     );
     final settings = SettingsRepository(db);
     if (ageDone ?? ready) {
-      await settings.setAgeBand(AgeBand.adult, DateTime.now());
+      await settings.setAgeBand(AgeBand.from15, DateTime.now());
     }
     if (ready) {
       await settings.saveProfile(
@@ -60,6 +64,7 @@ Future<AppDatabase> pumpApp(
       );
     }
     await seed?.call(LedgerRepository(db));
+    await setup?.call(db);
     return db;
   }))!;
   addTearDown(() async {
@@ -67,7 +72,12 @@ Future<AppDatabase> pumpApp(
     await tester.runAsync(db.close);
   });
   await tester.pumpWidget(
-    PocketQuestApp(open: () async => db, initialLocation: location),
+    PocketQuestApp(
+      open: () async => db,
+      erase: onErase ?? () async {},
+      authenticate: authenticate ?? (_) async => AuthResult.unavailable,
+      initialLocation: location,
+    ),
   );
   final page = find.byType(AppBar);
   for (var i = 0; i < 20 && page.evaluate().isEmpty; i++) {

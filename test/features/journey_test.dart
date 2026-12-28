@@ -31,12 +31,12 @@ void main() {
     await tester.tap(find.byType(DropdownButtonFormField<int>));
     await settle(tester);
     await tapText(tester, 'March');
-    await tester.enterText(field('Year'), '2012');
+    await tester.enterText(field('Year'), '2008');
     await tapText(tester, 'Continue');
 
     final settings = await db.select(db.settings).getSingle();
     expect(settings.ageBand, isNotNull);
-    expect(settings.toString(), isNot(contains('2012')));
+    expect(settings.toString(), isNot(contains('2008')));
 
     await tapText(tester, 'Skip');
     await tester.enterText(field('Starting balance (optional)'), '12.345');
