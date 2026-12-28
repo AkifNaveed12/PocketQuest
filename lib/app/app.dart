@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,6 +10,7 @@ import '../core/widgets/common.dart';
 import '../core/widgets/state_message.dart';
 import '../features/lock/lock_controller.dart';
 import '../features/lock/lock_screens.dart';
+import '../features/quest/pip.dart';
 import '../features/settings/settings_repository.dart';
 import '../l10n/app_localizations.dart';
 import 'gate.dart';
@@ -105,7 +107,11 @@ class _PocketQuestAppState extends State<PocketQuestApp> {
         home: Builder(
           builder: (context) {
             final t = AppLocalizations.of(context);
-            if (_error == null) return const Scaffold();
+            if (_error == null) {
+              return const Scaffold(
+                body: Center(child: HoppingPip(pip: Pip(size: 96))),
+              );
+            }
             final keyLost = _error is DatabaseKeyMissing;
             return Scaffold(
               body: StateMessage(
@@ -164,6 +170,17 @@ class _PocketQuestAppState extends State<PocketQuestApp> {
     );
   }
 
+  /// Keeps the clock and gesture bar readable on screens without a top bar.
+  static SystemUiOverlayStyle _systemBars(Brightness theme) {
+    final icons = theme == Brightness.dark ? Brightness.light : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: icons,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: icons,
+    );
+  }
+
   static final _light = buildTheme(Brightness.light);
   static final _dark = buildTheme(Brightness.dark);
 
@@ -192,7 +209,10 @@ class _PocketQuestAppState extends State<PocketQuestApp> {
             darkTheme: _dark,
             themeMode: mode,
             routerConfig: router,
-            builder: (_, child) => LockGate(child: child!),
+            builder: (context, child) => AnnotatedRegion(
+              value: _systemBars(Theme.of(context).brightness),
+              child: LockGate(child: child!),
+            ),
           );
   }
 }
