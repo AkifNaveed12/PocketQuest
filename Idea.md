@@ -30,7 +30,7 @@ Example: A student receives PKR 5,000, records PKR 350 for lunch, adds the note 
 **Audience decision (approved 28 December 2026):** PocketQuest is for people aged 15 and over, in all countries. The app keeps the safeguards planned for younger users: no ads, tracking, accounts or internet permission. Consequences:
 - A neutral age screen runs on first launch. It asks for month and year of birth with nothing preselected, never says an age is required, and never hints that an answer unlocks anything.
 - Only whether someone is 15 or over, and the date they answered, are stored on the device. The birth month and year are discarded immediately. Someone under 15 sees a neutral stop screen and is asked again after 12 months; no one else is asked twice.
-- The same private-by-default app is given to everyone: no ads, tracking, analytics, advertising ID, location, social features or account. Nobody is blocked because of age.
+- The same private-by-default app is given to everyone: no ads, tracking, analytics, advertising ID, location, social features or account.
 - Support opens the public GitHub issues page, with a warning not to include financial details. The full privacy text stays readable in the app.
 - Under 18: future accounts stay unavailable until a parental-consent design is approved and legally reviewed.
 - The exact age groups ticked in Play Console are an owner declaration. Google says to choose both adults and children only if the app is truly designed for them, and applies local law to decide who is a child.

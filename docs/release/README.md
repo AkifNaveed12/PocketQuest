@@ -21,7 +21,7 @@ Draft answers for the owner to check in Play Console. Policies change, so compar
   >
   > PocketQuest records money. It does not hold, move, lend or invest it. Virtual XP has no cash value.
 
-- **Icon and feature graphic:** `store-assets/`
+- **Icon, feature graphic and screenshots:** `store-assets/`
 - **Privacy policy:** https://github.com/AkifNaveed12/PocketQuest/blob/main/PRIVACY.md
 - **Category:** Finance. **Countries:** all.
 
