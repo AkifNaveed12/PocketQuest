@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "PocketQuest",
+  "navHome": "Home",
+  "navLedger": "Ledger",
+  "navAdd": "Add",
+  "navInsights": "Insights",
+  "navQuest": "Quest",
+  "settings": "Settings",
+  "notBuiltTitle": "Not built yet",
+  "notBuiltBody": "This screen is part of a later phase.",
+  "notFoundTitle": "This page is no longer available",
+  "backToHome": "Back to home",
+  "tryAgain": "Try again",
+  "cancel": "Cancel"
+}

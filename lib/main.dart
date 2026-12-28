@@ -1,14 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
-void main() => runApp(const PocketQuestApp());
+import 'app/app.dart';
 
-/// Build shell only. The design system, router and screens arrive in phase P1.
-class PocketQuestApp extends StatelessWidget {
-  const PocketQuestApp({super.key});
-
-  @override
-  Widget build(BuildContext context) => const MaterialApp(
-    title: 'PocketQuest',
-    home: Scaffold(body: Center(child: Text('PocketQuest'))),
-  );
+void main() {
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks([
+      'Plus Jakarta Sans',
+    ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  });
+  runApp(const PocketQuestApp());
 }
