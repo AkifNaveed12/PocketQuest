@@ -75,6 +75,8 @@ class LockController extends ChangeNotifier with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final enabled = _gate.settings.appLockEnabled;
     covered = enabled && state != AppLifecycleState.resumed;
+    // shortcut: Android reports leaving about a second late, so a quicker return stays
+    // unlocked. Using `inactive` would also lock for the notification shade.
     // Android also reports hidden on the way back, straight after paused.
     if (state == AppLifecycleState.hidden &&
         _state != AppLifecycleState.paused) {
