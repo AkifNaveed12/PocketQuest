@@ -11,7 +11,7 @@
 - **ADR-005:** Database migrations, RLS/security, data export and release checks are first-class deliverables; no temporary unsecured development defaults in production.
 - **ADR-006:** Only essential dependencies; no Firebase Auth, Google Sign-In, ads, billing, banking APIs, SMS access, tracking or payment SDK in V1. `supabase_flutter` is not bundled in V1 because nothing calls it; the schema and access rules live in `supabase/`.
 - **ADR-007:** Theme and reusable UI components from design.md. Original assets only; responsive/adaptive layout, optional gamification and accessibility.
-- **ADR-009:** Mixed audience (children and adults). One private-by-default build for every age band; only the band is stored. No SDK that is not suitable for children, so no behaviour depends on the age answer being truthful.
+- **ADR-009:** People aged 15 and over; anyone younger is stopped at a neutral screen. One private-by-default build; only whether the person is 15 or over is stored. No SDK that is not suitable for children, so no behaviour depends on the age answer being truthful.
 - **ADR-010:** Login, Sign Up and Forgot Password are inert screens. No auth package, controller, network call or credential storage exists behind them.
 - **ADR-011:** The V1 release build has no INTERNET permission. Links open in the user's browser. CI fails if the permission set grows.
 - **ADR-012:** Keep code small: a feature starts as screen + providers + repository, and gains a layer only when a file earns the split. No interface with a single implementation; tests use the real repository on an in-memory database.
@@ -31,7 +31,7 @@ flutter doctor -v
 flutter devices
 flutter pub get --enforce-lockfile
 ```
-The project already exists at the repository root with the placeholder ID `com.example.pocketquest`, which Google Play does not accept, so it cannot be published by accident. Replace **com.example** with owner-approved unique reverse-domain before initial Play upload (example com.looponics.pocketquest only if brand/domain ownership is confirmed). Package ID is not the display name and changing it after publication generally creates a different app. Do not reserve a domain or publish without approval.
+The project is at the repository root with the package ID `io.github.akifnaveed12.pocketquest`. It cannot change once published on Google Play.
 - Use generated Android Gradle files; configure `compileSdk` at least target SDK and `targetSdk >=36` for current standard mobile submission. Do not blindly copy Gradle/JDK/AGP values from old tutorials; use verified stable Flutter template and dependency compatibility.
 - Set `minSdk` using all selected plugin/native library requirements; suggested API 24 only if resolved packages support it. Record exact versions and tested device matrix. Android 16 KB compatibility must be verified for all bundled .so libraries.
 
@@ -152,7 +152,6 @@ Do not generate empty layers just to satisfy folder names. Start small, split wh
 | local_auth | 3.0.4 | App lock with the phone's own credential | USE_BIOMETRIC |
 | cryptography | 2.9.0 | Argon2id and AES-GCM for the encrypted backup file | None |
 | file_picker | 13.6.3 | User picks a backup file to restore | System picker, no storage permission |
-| share_plus | 13.3.1 | User saves or shares an export | System share sheet |
 | url_launcher | 6.3.3 | Opens the policy and support links in the browser | None |
 | package_info_plus | 10.2.2 | Version number in About | None |
 | fl_chart | 1.3.2 | Donut and bar charts | None |
@@ -172,6 +171,7 @@ Do not generate empty layers just to satisfy folder names. Start small, split wh
 | supabase_flutter | V1 makes no Supabase calls. Bundling it would add unused code and a network path to a children's-audience app. Version 2.18.6 was confirmed to resolve with this set, so adding it later is one line |
 | mocktail | An in-memory database and small fakes are enough |
 | flutter_launcher_icons, flutter_native_splash | Reconsider when original art exists |
+| share_plus | The Android save dialog already covers saving and cloud drives |
 | rive | Pip is drawn in Flutter code |
 | Google Play Age Signals | Decide after legal advice; see section 11 |
 
@@ -192,7 +192,7 @@ Generated Dart files are committed. Do not run `flutter pub upgrade --major-vers
 2. Resolve secure key state. If new install and database absent, create random key; if database exists but key missing/unavailable, show recovery/restore flow; **do not generate a replacement key or silently clear the database**.
 3. Initialize encrypted database worker, verify cipher support and perform migrations. Failure goes to safe error UI.
 4. Read local preferences, apply theme, lock status and onboarding completion.
-5. If no age band is stored, or it is over 12 months old, route to the age screen (S22) before anything else except app lock.
+5. If no age answer is stored, or an under-15 answer is over 12 months old, route to the age screen (S22) before anything else except app lock.
 6. Start `ProviderScope`, `MaterialApp.router`, localization and design system.
 7. No Supabase client exists in V1.
 8. When app lock enabled, route guard requires successful device credential before showing sensitive content. Re-check lifecycle resume according to settings; block pending deep route and avoid sensitive recent-app preview where feasible. Route guards cannot replace database security.
@@ -211,7 +211,7 @@ Define Drift tables, generated code, indices, foreign keys and schema version. S
 | Table | Fields (minimum) | Constraints / indexes |
 |---|---|---|
 | ledger_profile | id TEXT PK; display_name TEXT?; currency_code TEXT; currency_scale INT; opening_minor INTEGER; initial_date TEXT; created_at_utc INTEGER; updated_at_utc INTEGER | single local profile/ledger; supported code & scale; signed opening amount bounds |
-| settings | id TEXT PK; theme TEXT; locale TEXT; onboarding_done BOOL; companion_visible BOOL; app_lock_enabled BOOL; lock_on_resume BOOL; lock_timeout_seconds INT; age_band TEXT?; age_band_set_on TEXT?; updated_at_utc INTEGER | validated enums; age_band in under13/13_15/16_17/18plus; never store birth month or year; lock and age fields are excluded from backups; no cryptographic key in SQLite settings |
+| settings | id TEXT PK; theme TEXT; locale TEXT; onboarding_done BOOL; companion_visible BOOL; app_lock_enabled BOOL; lock_on_resume BOOL; lock_timeout_seconds INT; age_band TEXT?; age_band_set_on TEXT?; updated_at_utc INTEGER | validated enums; age_band in under15/from15; never store birth month or year; lock and age fields are excluded from backups; no cryptographic key in SQLite settings |
 | categories | id TEXT PK; type TEXT; name TEXT; normalized_name TEXT; icon_key TEXT; tone_key TEXT; is_archived BOOL; created_at_utc INTEGER; updated_at_utc INTEGER | income/expense check; unique(type, normalized_name); archive to preserve FK; index(type,is_archived) |
 | transactions | id TEXT PK; category_id TEXT FK; type TEXT; amount_minor INTEGER; currency_code TEXT; occurred_at_utc INTEGER; local_date TEXT; utc_offset_min INTEGER; title TEXT; note TEXT?; search_text TEXT; created_at_utc INTEGER; updated_at_utc INTEGER | search_text is title and note lowercased in Dart, because SQLite LIKE only folds ASCII; positive bounded amount; matching category type enforced by validation/DB strategy; index(local_date,occurred_at_utc,id); index(type,local_date); index(category_id,local_date) |
 | budgets | id TEXT PK; period_month TEXT YYYY-MM; scope TEXT overall/category; category_id TEXT? FK; limit_minor INTEGER; currency_code TEXT; is_archived BOOL; created_at_utc INTEGER; updated_at_utc INTEGER | positive; partial unique index(period_month) for active overall + partial unique(period_month,category_id) for active category; validate scope/category consistency and archive handling |
@@ -295,7 +295,7 @@ Repeat least-privilege ownership for every related table; enforce same owner on 
 | Accidental duplicate saves / XP farming | In-flight guard and atomic unique IDs/award keys, transactional updates |
 | App lock bypass | OS auth not app-managed PIN; failed/cancelled remains locked; guard resume and alternate routes; no bypass on auth error |
 | Secret leak in Git/APK | .gitignore for secrets/signing/env; secret scan; scrub debug logs; least privilege CI |
-| Child gives personal information | Only an age band is stored; no contact field, account or social feature; support and external links hidden for under 13 |
+| Child gives personal information | Only an age band is stored; no contact field, account or social feature |
 | Child changes the age answer to unlock something | Nothing is unlocked by any answer; no hint is given; the screen is not offered in Settings |
 | Credentials typed into inactive screens | Fields disabled, no controllers, storage or network code; tested in T-32 |
 | Private data copied to a new phone without its key | Android cloud backup and device transfer are switched off in the manifest |
@@ -379,7 +379,7 @@ Each phase ends with a PR. Every gate also requires green CI and, for UI work, s
 | security | Secret scan of the full history, known-vulnerability scan of `pubspec.lock` |
 | android-release | Release app bundle and APK, target SDK, permission allow-list, 16 KB alignment |
 
-- Release signing is not in CI. P7 adds it with owner-held secrets and manual approval.
+- Release signing is not in CI. The owner holds the key outside the repository; `android/key.properties` points to it and is ignored by Git. Without that file builds use the debug key.
 - Store actual upload keystore in secure owner-managed location, protected backup; enable Play App Signing and retain upload key recovery process; never share passwords or keystore via repository/CI logs.
 - Do not automatically publish to production until owner gives explicit approval; CI produces tested artifact and release notes. Build number monotonic, versionName user-facing. Verify actual Play policies at submission date.
 
@@ -444,7 +444,7 @@ Additional tests: domain unit/property tests (money parser, sum, overflow, goals
 - Public, active, non-editable privacy policy URL, linked in-app and listing; policy explicitly describes local encryption/storage, user exports and deletion, optional SDK/config, contact, retention, no account if true; evaluate applicable privacy law with qualified counsel if needed.
 - Data Safety form: audit actual SDK/network behavior. On-device-only processed data not sent off-device generally is not collected under Google's definition; if diagnostics or Supabase calls transmit user data, declare correctly. Do not select “no data collected/shared” based only on plan; verify release.
 - Financial Features declaration required even for apps without such features, including closed tracks. Evaluate exact available declaration choices (“Other”, “no financial features”, incentives etc.) against shipped manual ledger/noncash XP; do not assume answer, seek official policy clarification if uncertain, disclose accurately. No banking/loans/transfers/license claims.
-- Target audience and IARC content rating: the audience includes under-18s, so Families policy applies. Required and planned: accurate age groups, content suitable for children, neutral age screen, no AAID or device identifiers sent, only SDKs suitable for children, disclosed data practices, COPPA and GDPR compliance. Google may review the declared audience against the app's look, so listing art must match it. Do not misdeclare age.
+- Target audience and IARC content rating: the audience is 15 and over; declare 16–17 and 18+ in Play Console and compare with the current Families policy. Required and planned: accurate age groups, content suitable for children, neutral age screen, no AAID or device identifiers sent, only SDKs suitable for children, disclosed data practices, COPPA and GDPR compliance. Google may review the declared audience against the app's look, so listing art must match it. Do not misdeclare age.
 - US state app-store age laws (Texas in effect; others dated 2027 in the sources checked): Google offers the Play Age Signals API (beta) but does not require it, and leaves the legal duty with the developer. Get legal advice before launching in the US; excluding affected regions at first is an option.
 - Inactive account screens: Play rejects limited or broken functionality. The notice text reduces the risk; hiding the Settings row for the store release removes it. Ads declaration: no ads if none. App access: no restricted sign-in; provide instructions if app lock or restricted areas affect reviewer (review flow must work with fresh test install).
 - Permissions declaration where applicable; audit release manifest (no broad/sensitive unnecessary permissions). Licenses/trademarks for all fonts/icons/character/assets.

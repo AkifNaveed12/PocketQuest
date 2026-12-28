@@ -15,6 +15,8 @@ void main() {
   runApp(
     PocketQuestApp(
       open: () async => openLedger(await ledgerFile(), const SecureKeyStore()),
+      erase: () async =>
+          deleteLedger(await ledgerFile(), const SecureKeyStore()),
     ),
   );
 }

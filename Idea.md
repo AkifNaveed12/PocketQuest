@@ -27,11 +27,11 @@ Example: A student receives PKR 5,000, records PKR 350 for lunch, adds the note 
 - Young adults who want simple personal expense tracking without bank integration or mandatory sign-in.
 - Any adult who wants a private, manual ledger and budget overview.
 
-**Audience decision (approved):** PocketQuest serves both under-18 and adult users. Because the audience includes children, Google Play Families requirements apply to the whole app. Consequences:
+**Audience decision (approved 28 December 2026):** PocketQuest is for people aged 15 and over, in all countries. The app keeps the safeguards planned for younger users: no ads, tracking, accounts or internet permission. Consequences:
 - A neutral age screen runs on first launch. It asks for month and year of birth with nothing preselected, never says an age is required, and never hints that an answer unlocks anything.
-- Only an age band (under 13, 13–15, 16–17, 18+) and the date it was set are stored, on the device. The birth month and year are discarded immediately. The app asks again after 12 months.
-- The same private-by-default app is given to everyone: no ads, tracking, analytics, advertising ID, location, social features or account. Nobody is blocked because of age.
-- Under 13: the support email and external links are replaced by “Ask a grown-up to help with this”, so the app does not invite a child to send personal information. The full privacy text stays readable in the app.
+- Only whether someone is 15 or over, and the date they answered, are stored on the device. The birth month and year are discarded immediately. Someone under 15 sees a neutral stop screen and is asked again after 12 months; no one else is asked twice.
+- The same private-by-default app is given to everyone: no ads, tracking, analytics, advertising ID, location, social features or account.
+- Support opens the public GitHub issues page, with a warning not to include financial details. The full privacy text stays readable in the app.
 - Under 18: future accounts stay unavailable until a parental-consent design is approved and legally reviewed.
 - The exact age groups ticked in Play Console are an owner declaration. Google says to choose both adults and children only if the app is truly designed for them, and applies local law to decide who is a child.
 
@@ -114,7 +114,7 @@ Priority key: **P0** launch blocker; **P1** required for planned V1, may be re-s
 | FR-28 | P0 | No financial services | No UI/action implying bank balance, payout, loan, interest, investment advice or real money rewards. |
 | FR-29 | P0 | Cloud isolation | Private cloud operations disabled; future-only schema is deny-by-default; no service keys, no remote personal data. |
 | FR-30 | P0 | Store accuracy | Listing descriptions, screenshots, declarations and policy accurately match release build and dependencies. |
-| FR-31 | P0 | Neutral age screen | First launch asks month and year of birth, with no default, no age hint and no encouragement to change the answer; invalid or future dates are rejected; only the band and set date persist; no network call. Same core features for every band. |
+| FR-31 | P0 | Neutral age screen | First launch asks month and year of birth, with no default, no age hint and no encouragement to change the answer; invalid or future dates are rejected; only the 15-or-over result and set date persist; no network call. Under 15 stops at a neutral screen. |
 | FR-32 | P1 | Inactive account screens | Login, Sign Up and Forgot Password exist, reachable only from Settings; every field and submit control is disabled and announced as unavailable; no text can be entered, stored, logged or sent; the app never claims a sign-in, account or reset email. |
 | FR-33 | P1 | Copy Last Month's Budget | Copies active overall and category limits from the previous month into the selected month; creates no transactions and copies no spending; existing budgets are kept unless the user confirms replacing them; archived categories are skipped and named; the whole copy is one atomic step. |
 | FR-34 | P0 | Families safeguards | No advertising ID, ads, analytics, location, phone identifiers or unapproved SDKs in the release build; checked on the merged manifest in CI. |
@@ -189,8 +189,8 @@ Targets below are engineering acceptance goals, not guaranteed achieved metrics;
 - Premium cosmetic features/subscriptions only after billing/policy review; never real cash rewards, transfers, loans, or investments in the planned product direction.
 
 ## 10. Open decisions and ownership
-- **Decided:** audience includes under-18 and adults; currencies PKR, USD, GBP, EUR; Copy Last Month's Budget; inactive account screens; public repository; English at launch.
-- **Still open:** final brand and package ID (name conflict above), company or personal Play Console account, exact Play age groups, launch countries, verified support email and privacy policy URL.
+- **Decided:** ages 15 and over; all countries; package ID `io.github.akifnaveed12.pocketquest`; slogan “Make every coin count”; currencies PKR, USD, GBP, EUR; Copy Last Month's Budget; inactive account screens stay visible; public repository; English at launch; support through GitHub issues; privacy policy in PRIVACY.md.
+- **Still open:** Google Play listing name (the name conflict above), personal or company Play Console account, and the support email Google Play shows on the listing.
 - **Needs legal advice:** children's privacy law in the launch countries (COPPA, GDPR and local rules), and whether US state app-store age laws require this app to read Google's Play Age Signals. Google does not mandate that API but says developers must work out their own obligations.
 - Confirm that inactive account screens should stay visible in the store release. They add no function and a reviewer may read them as unfinished; hiding them is one line.
 - Confirm whether separate experience journal (not tied to a transaction) is wanted; current V1 notes attach to the expense/income entry.

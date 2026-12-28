@@ -21,6 +21,17 @@ class SettingsRepository {
   Future<void> setTheme(ThemeChoice theme) =>
       _set(SettingsCompanion(theme: Value(theme)));
 
+  Future<void> setCompanionVisible(bool visible) =>
+      _set(SettingsCompanion(companionVisible: Value(visible)));
+
+  /// Leaves out whatever is null.
+  Future<void> setLock({bool? enabled, int? timeoutSeconds}) => _set(
+    SettingsCompanion(
+      appLockEnabled: Value.absentIfNull(enabled),
+      lockTimeoutSeconds: Value.absentIfNull(timeoutSeconds),
+    ),
+  );
+
   /// Only the band and the day it was given are kept, never the birth month or year.
   Future<void> setAgeBand(AgeBand band, DateTime now) => _set(
     SettingsCompanion(ageBand: Value(band), ageBandSetOn: Value(dayKey(now))),

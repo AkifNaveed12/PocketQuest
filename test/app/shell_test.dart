@@ -62,12 +62,14 @@ void main() {
     tester,
   ) async {
     var attempts = 0;
+    var erased = false;
     await tester.pumpWidget(
       PocketQuestApp(
         open: () async {
           attempts++;
           throw const DatabaseKeyMissing();
         },
+        erase: () async => erased = true,
       ),
     );
     await settle(tester);
@@ -75,5 +77,11 @@ void main() {
     await tester.tap(find.text('Try again'));
     await settle(tester);
     expect(attempts, 2);
+    expect(erased, isFalse);
+    await tester.tap(find.text('Delete and start again'));
+    await settle(tester);
+    await tester.tap(find.text('Delete and start again').last);
+    await settle(tester);
+    expect((erased, attempts), (true, 3));
   });
 }

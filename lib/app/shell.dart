@@ -1,24 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/widgets/common.dart';
+import '../features/quest/quest_rules.dart';
 import '../l10n/app_localizations.dart';
+import 'providers.dart';
 import 'theme.dart';
 
 /// Four persistent tabs plus a central Add action: bottom bar on phones, rail from 600 dp.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   static const _addSlot = 2;
 
-  void _openTab(int branch) =>
-      shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
+  static const _insights = 2;
+
+  Future<void> _openTab(BuildContext context, WidgetRef ref, int branch) async {
+    shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
+    if (branch != _insights) return;
+    final earned = await ref
+        .read(questRepositoryProvider)
+        .reviewWeek(DateTime.now());
+    if (earned && context.mounted) {
+      showNotice(
+        context,
+        AppLocalizations.of(context).reviewDone(weeklyReviewPoints),
+      );
+    }
+  }
 
   void _add(BuildContext context) => context.push('/transactions/new');
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
     final tabs = [
       (Icons.home_outlined, Icons.home, t.navHome),
@@ -52,7 +69,8 @@ class AppShell extends StatelessWidget {
                           ),
                         ),
                         selectedIndex: shell.currentIndex,
-                        onDestinationSelected: _openTab,
+                        onDestinationSelected: (branch) =>
+                            _openTab(context, ref, branch),
                         destinations: [
                           for (final (icon, selected, label) in tabs)
                             NavigationRailDestination(
@@ -82,7 +100,7 @@ class AppShell extends StatelessWidget {
         selectedIndex: branch < _addSlot ? branch : branch + 1,
         onDestinationSelected: (slot) => slot == _addSlot
             ? _add(context)
-            : _openTab(slot < _addSlot ? slot : slot - 1),
+            : _openTab(context, ref, slot < _addSlot ? slot : slot - 1),
         destinations:
             [
               for (final (icon, selected, label) in tabs)

@@ -9,6 +9,9 @@ import '../../core/widgets/common.dart';
 import '../../l10n/app_localizations.dart';
 import '../ledger/entry_tile.dart';
 import '../ledger/ledger_repository.dart';
+import '../quest/pip.dart';
+import '../quest/quest_rules.dart';
+import '../quest/quest_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -46,6 +49,7 @@ class HomeScreen extends ConsumerWidget {
         ),
         const SizedBox(height: Space.lg),
         const _QuickActions(),
+        const _Companion(),
         const SizedBox(height: Space.xl),
       ];
       final activity = [
@@ -243,6 +247,78 @@ class _QuickActions extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// A quiet link to Quest. Hidden together with Pip in Settings.
+class _Companion extends ConsumerWidget {
+  const _Companion();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final settings = ref.watch(settingsProvider).value;
+    final xp = ref.watch(xpProvider).value;
+    if (settings == null || !settings.companionVisible || xp == null) {
+      return const SizedBox.shrink();
+    }
+    final level = levelFor(xp);
+    final progress = levelProgress(xp);
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.lg),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: MergeSemantics(
+          child: InkWell(
+            onTap: () => context.go('/quest'),
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 28,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.primaryContainer,
+                    child: Pip(
+                      size: 44,
+                      outfit: outfitNamed(settings.equippedOutfit),
+                    ),
+                  ),
+                  const SizedBox(width: Space.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          t.levelNumber(level),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        if (progress != null) ...[
+                          const SizedBox(height: Space.xs),
+                          ProgressLine(
+                            value: progress.done / progress.needed,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                          const SizedBox(height: Space.xs),
+                          Text(
+                            t.xpToNext(
+                              progress.needed - progress.done,
+                              level + 1,
+                            ),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

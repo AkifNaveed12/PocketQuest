@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pocketquest/core/calendar.dart';
 import 'package:pocketquest/core/database/tables.dart';
 import 'package:pocketquest/core/money.dart';
+import 'package:pocketquest/features/goals/goal_repository.dart';
+import 'package:pocketquest/features/insights/budget_repository.dart';
+import 'package:pocketquest/features/quest/quest_repository.dart';
 
 import '../support/test_app.dart';
 
@@ -29,6 +33,16 @@ void main() {
     '/settings/categories',
     '/settings/account/login',
     '/settings/account/sign-up',
+    '/insights',
+    '/insights/budgets',
+    '/insights/budgets/over',
+    '/insights/goals',
+    '/insights/goals/bike',
+    '/quest',
+    '/quest/achievements',
+    '/settings/data',
+    '/settings/lock',
+    '/settings/about',
     '/age',
     '/onboarding',
     '/setup',
@@ -43,6 +57,38 @@ void main() {
         location: screen,
         ready: !firstRun,
         ageDone: screen != '/age',
+        setup: (db) async {
+          final month = monthKey(DateTime.now());
+          final budgets = BudgetRepository(db);
+          for (final (id, category, limit) in [
+            ('all', null, maxMinor),
+            ('over', 'expense-food', 100),
+          ]) {
+            await budgets.save(
+              id: id,
+              month: month,
+              categoryId: category,
+              limitMinor: limit,
+            );
+          }
+          final goals = GoalRepository(db);
+          await goals.save(
+            id: 'bike',
+            title: 'A goal with quite a long name to wrap onto lines',
+            targetMinor: maxMinor - 1,
+            iconKey: 'gift',
+            targetDate: DateTime(2030),
+          );
+          await goals.log(
+            id: 'l',
+            goalId: 'bike',
+            direction: GoalDirection.contribution,
+            amountMinor: maxMinor ~/ 3,
+            day: DateTime.now(),
+            memo: 'Birthday money from the whole family',
+          );
+          await QuestRepository(db).reviewWeek(DateTime.now());
+        },
         seed: (l) async {
           await l.addEntry(
             sampleEntry(

@@ -3,6 +3,8 @@ import 'package:drift/drift.dart';
 import '../../core/calendar.dart';
 import '../../core/database/app_database.dart';
 import '../../core/database/tables.dart';
+import '../quest/quest_repository.dart';
+import '../quest/quest_rules.dart';
 
 /// An entry with the category it belongs to.
 typedef LedgerRow = ({Entry entry, Category category});
@@ -88,16 +90,29 @@ class LedgerRepository {
 
   // ---- Entries
 
-  Future<void> addEntry(EntryDraft d) => _db
-      .into(_db.transactions)
-      .insert(
-        _row(d).copyWith(createdAtUtc: Value(_now)),
-        // Same ID means the same save arrived twice. Other violations still throw.
-        onConflict: DoNothing(target: [_db.transactions.id]),
-      );
+  /// Returns whether this was the first record of the day, which earns XP.
+  Future<bool> addEntry(EntryDraft d) => _db.transaction(() async {
+    await _db
+        .into(_db.transactions)
+        .insert(
+          _row(d).copyWith(createdAtUtc: Value(_now)),
+          // Same ID means the same save arrived twice. Other violations still throw.
+          onConflict: DoNothing(target: [_db.transactions.id]),
+        );
+    // Keyed by the day of recording, not the date typed on the entry.
+    final now = DateTime.now();
+    final earned = await awardXp(
+      _db,
+      'daily-record:${dayKey(now)}',
+      dailyRecordPoints,
+      now,
+    );
+    await awardMilestones(_db, now);
+    return earned;
+  });
 
   /// With [keepTime] the original moment, day and offset stay as first recorded.
-  Future<void> updateEntry(EntryDraft d, {bool keepTime = false}) {
+  Future<void> updateEntry(EntryDraft d, {bool keepTime = false}) async {
     var row = _row(d);
     if (keepTime) {
       row = row.copyWith(
@@ -106,9 +121,12 @@ class LedgerRepository {
         utcOffsetMin: const Value.absent(),
       );
     }
-    return (_db.update(
-      _db.transactions,
-    )..where((t) => t.id.equals(d.id))).write(row);
+    await _db.transaction(() async {
+      await (_db.update(
+        _db.transactions,
+      )..where((t) => t.id.equals(d.id))).write(row);
+      await awardMilestones(_db, DateTime.now());
+    });
   }
 
   Future<void> deleteEntry(String id) =>
@@ -136,17 +154,19 @@ class LedgerRepository {
           .watchSingleOrNull()
           .map((r) => r == null ? null : _toRow(r));
 
-  Stream<List<LedgerRow>> watchEntries(LedgerFilter filter, int limit) =>
-      (_joined()
-            ..where(_matches(filter))
-            ..orderBy([
-              OrderingTerm.desc(_db.transactions.localDate),
-              OrderingTerm.desc(_db.transactions.occurredAtUtc),
-              OrderingTerm.desc(_db.transactions.id),
-            ])
-            ..limit(limit))
-          .watch()
-          .map((rows) => rows.map(_toRow).toList());
+  /// A null [limit] reads everything.
+  Stream<List<LedgerRow>> watchEntries(LedgerFilter filter, int? limit) {
+    final query = _joined()
+      ..where(_matches(filter))
+      ..orderBy([
+        OrderingTerm.desc(_db.transactions.localDate),
+        OrderingTerm.desc(_db.transactions.occurredAtUtc),
+        OrderingTerm.desc(_db.transactions.createdAtUtc),
+        OrderingTerm.desc(_db.transactions.id),
+      ]);
+    if (limit != null) query.limit(limit);
+    return query.watch().map((rows) => rows.map(_toRow).toList());
+  }
 
   Stream<Totals> watchTotals(LedgerFilter filter) {
     final t = _db.transactions;
@@ -256,6 +276,7 @@ class LedgerRepository {
             ),
           ),
         );
+    await awardMilestones(_db, DateTime.now());
     return CategorySaveResult.saved;
   });
 

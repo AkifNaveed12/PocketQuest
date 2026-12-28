@@ -66,6 +66,14 @@ void main() {
     },
   );
 
+  test('entries in the same minute show the newest first', () async {
+    for (final id in ['c', 'a', 'b']) {
+      await ledger.addEntry(draft(id));
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(await ids(), ['b', 'a', 'c']);
+  });
+
   test('an edit cannot leave type and category mismatched', () async {
     await ledger.addEntry(draft('a'));
     await expectLater(

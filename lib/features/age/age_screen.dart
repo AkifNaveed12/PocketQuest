@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/state_message.dart';
 import '../../l10n/app_localizations.dart';
 import 'age_rules.dart';
 
@@ -93,6 +94,22 @@ class _AgeScreenState extends ConsumerState<AgeScreen> {
           const SizedBox(height: Space.xl),
           FilledButton(onPressed: _continue, child: Text(t.continueLabel)),
         ],
+      ),
+    );
+  }
+}
+
+class TooYoungScreen extends StatelessWidget {
+  const TooYoungScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return Scaffold(
+      body: StateMessage(
+        icon: Icons.spa_outlined,
+        title: t.tooYoungTitle,
+        body: t.tooYoungBody,
       ),
     );
   }
