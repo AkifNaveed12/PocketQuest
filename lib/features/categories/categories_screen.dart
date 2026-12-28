@@ -22,12 +22,9 @@ class CategoriesScreen extends ConsumerStatefulWidget {
 class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
   var _type = EntryType.expense;
 
-  void _edit([Category? category]) => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (_) => _CategoryForm(type: _type, existing: category),
+  void _edit([Category? category]) => showFormSheet<void>(
+    context,
+    _CategoryForm(type: _type, existing: category),
   );
 
   Future<void> _setArchived(Category c, bool archived) async {
@@ -200,65 +197,34 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        Space.lg,
-        0,
-        Space.lg,
-        Space.xl + MediaQuery.viewInsetsOf(context).bottom,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            widget.existing == null ? t.addCategory : t.editCategory,
-            style: theme.textTheme.titleLarge,
+    return SheetBody(
+      title: widget.existing == null ? t.addCategory : t.editCategory,
+      children: [
+        TextField(
+          controller: _name,
+          maxLength: 40,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: t.categoryName,
+            errorText: _error,
+            errorMaxLines: 3,
           ),
-          const SizedBox(height: Space.lg),
-          TextField(
-            controller: _name,
-            maxLength: 40,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: t.categoryName,
-              errorText: _error,
-              errorMaxLines: 3,
+        ),
+        if (_canRestore)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () => _run(_restore),
+              child: Text(t.restoreIt),
             ),
           ),
-          if (_canRestore)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton(
-                onPressed: () => _run(_restore),
-                child: Text(t.restoreIt),
-              ),
-            ),
-          Text(t.icon, style: theme.textTheme.titleMedium),
-          const SizedBox(height: Space.sm),
-          Wrap(
-            children: [
-              for (final MapEntry(:key, value: icon) in categoryIcons.entries)
-                IconButton(
-                  tooltip: key,
-                  isSelected: key == _icon,
-                  style: IconButton.styleFrom(
-                    backgroundColor: key == _icon
-                        ? theme.colorScheme.primaryContainer
-                        : null,
-                    side: key == _icon
-                        ? BorderSide(color: theme.colorScheme.primary, width: 2)
-                        : null,
-                  ),
-                  icon: Icon(icon),
-                  onPressed: () => setState(() => _icon = key),
-                ),
-            ],
-          ),
-          const SizedBox(height: Space.lg),
-          FilledButton(onPressed: () => _run(_save), child: Text(t.save)),
-        ],
-      ),
+        IconPicker(
+          selected: _icon,
+          onPicked: (key) => setState(() => _icon = key),
+        ),
+        const SizedBox(height: Space.lg),
+        FilledButton(onPressed: () => _run(_save), child: Text(t.save)),
+      ],
     );
   }
 }

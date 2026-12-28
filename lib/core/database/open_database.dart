@@ -62,6 +62,15 @@ Future<AppDatabase> openLedger(File file, KeyStore keys) async {
   return db;
 }
 
+/// Removes the ledger for good. The key goes last, so a failed delete never strands the records.
+Future<void> deleteLedger(File file, KeyStore keys) async {
+  for (final end in ['', '-wal', '-shm', '-journal']) {
+    final part = File('${file.path}$end');
+    if (part.existsSync()) await part.delete();
+  }
+  await keys.delete();
+}
+
 QueryExecutor encryptedExecutor(File file, String key) =>
     NativeDatabase.createInBackground(file, setup: (db) => _unlock(db, key));
 

@@ -136,18 +136,6 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
-  /// No description provided for @notBuiltTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not built yet'**
-  String get notBuiltTitle;
-
-  /// No description provided for @notBuiltBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This screen is part of a later phase.'**
-  String get notBuiltBody;
-
   /// No description provided for @notFoundTitle.
   ///
   /// In en, this message translates to:
@@ -259,7 +247,7 @@ abstract class AppLocalizations {
   /// No description provided for @ageBody.
   ///
   /// In en, this message translates to:
-  /// **'We only keep your age group, and only on this device.'**
+  /// **'We don\'t save your birth date, and your answer stays on this device.'**
   String get ageBody;
 
   /// No description provided for @ageMonth.
@@ -283,7 +271,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboard1Title.
   ///
   /// In en, this message translates to:
-  /// **'Make every rupee count'**
+  /// **'Make every coin count'**
   String get onboard1Title;
 
   /// No description provided for @onboard1Body.
@@ -945,6 +933,1074 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm password'**
   String get confirmPassword;
+
+  /// No description provided for @tooYoungTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PocketQuest isn\'t available for you yet'**
+  String get tooYoungTitle;
+
+  /// No description provided for @tooYoungBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for answering. Nothing else is needed, and your birth month and year were not saved.'**
+  String get tooYoungBody;
+
+  /// No description provided for @habits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habits;
+
+  /// No description provided for @habitDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get habitDone;
+
+  /// No description provided for @habitRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record something today'**
+  String get habitRecord;
+
+  /// No description provided for @habitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at Insights this week'**
+  String get habitReview;
+
+  /// No description provided for @xpReward.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} XP'**
+  String xpReward(int points);
+
+  /// No description provided for @levelNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelNumber(int level);
+
+  /// No description provided for @totalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP in total'**
+  String totalXp(int xp);
+
+  /// No description provided for @xpToNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String xpToNext(int xp, int level);
+
+  /// No description provided for @topLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the top level.'**
+  String get topLevel;
+
+  /// No description provided for @xpNoCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual XP has no cash value.'**
+  String get xpNoCash;
+
+  /// No description provided for @outfits.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfits'**
+  String get outfits;
+
+  /// No description provided for @outfitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No outfit'**
+  String get outfitNone;
+
+  /// No description provided for @outfitScarf.
+  ///
+  /// In en, this message translates to:
+  /// **'Scarf'**
+  String get outfitScarf;
+
+  /// No description provided for @outfitGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Glasses'**
+  String get outfitGlasses;
+
+  /// No description provided for @outfitCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Cap'**
+  String get outfitCap;
+
+  /// No description provided for @outfitCape.
+  ///
+  /// In en, this message translates to:
+  /// **'Cape'**
+  String get outfitCape;
+
+  /// No description provided for @wearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Wearing'**
+  String get wearing;
+
+  /// No description provided for @wear.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear'**
+  String get wear;
+
+  /// No description provided for @unlocksAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks at level {level}'**
+  String unlocksAt(int level);
+
+  /// No description provided for @milestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestones;
+
+  /// No description provided for @milestonesEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} earned'**
+  String milestonesEarned(int earned, int total);
+
+  /// No description provided for @progressOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {target} so far.'**
+  String progressOf(int count, int target);
+
+  /// No description provided for @earnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned {date}'**
+  String earnedOn(String date);
+
+  /// No description provided for @msFirstEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'First record'**
+  String get msFirstEntry;
+
+  /// No description provided for @msFirstEntryHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record any income or expense.'**
+  String get msFirstEntryHow;
+
+  /// No description provided for @msDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} recording days'**
+  String msDays(int days);
+
+  /// No description provided for @msDaysHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record something on {days} different days.'**
+  String msDaysHow(int days);
+
+  /// No description provided for @msFirstIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'First income'**
+  String get msFirstIncome;
+
+  /// No description provided for @msFirstIncomeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record an income.'**
+  String get msFirstIncomeHow;
+
+  /// No description provided for @msFirstExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'First expense'**
+  String get msFirstExpense;
+
+  /// No description provided for @msFirstExpenseHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record an expense.'**
+  String get msFirstExpenseHow;
+
+  /// No description provided for @msCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own category'**
+  String get msCategory;
+
+  /// No description provided for @msCategoryHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category.'**
+  String get msCategoryHow;
+
+  /// No description provided for @msReview.
+  ///
+  /// In en, this message translates to:
+  /// **'First review'**
+  String get msReview;
+
+  /// No description provided for @msReviewHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Insights in a week with a record.'**
+  String get msReviewHow;
+
+  /// No description provided for @msReviews3.
+  ///
+  /// In en, this message translates to:
+  /// **'Three weekly reviews'**
+  String get msReviews3;
+
+  /// No description provided for @msReviews3How.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Insights in three different weeks.'**
+  String get msReviews3How;
+
+  /// No description provided for @msBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'First budget'**
+  String get msBudget;
+
+  /// No description provided for @msBudgetHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a budget.'**
+  String get msBudgetHow;
+
+  /// No description provided for @msGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'First goal'**
+  String get msGoal;
+
+  /// No description provided for @msGoalHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a savings goal.'**
+  String get msGoalHow;
+
+  /// No description provided for @msGoalLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady saver'**
+  String get msGoalLogs;
+
+  /// No description provided for @msGoalLogsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Log savings on one goal four times.'**
+  String get msGoalLogsHow;
+
+  /// No description provided for @expenseSavedXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense saved. +{points} XP'**
+  String expenseSavedXp(int points);
+
+  /// No description provided for @incomeSavedXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Income saved. +{points} XP'**
+  String incomeSavedXp(int points);
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly review done. +{points} XP'**
+  String reviewDone(int points);
+
+  /// No description provided for @previousPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousPeriod;
+
+  /// No description provided for @nextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextPeriod;
+
+  /// No description provided for @week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// No description provided for @month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get month;
+
+  /// No description provided for @year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get year;
+
+  /// No description provided for @net.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get net;
+
+  /// No description provided for @byDay.
+  ///
+  /// In en, this message translates to:
+  /// **'By day'**
+  String get byDay;
+
+  /// No description provided for @byMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get byMonth;
+
+  /// No description provided for @highest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest: {when}, {amount}'**
+  String highest(String when, String amount);
+
+  /// No description provided for @showAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts as a list'**
+  String get showAmounts;
+
+  /// No description provided for @whereItWent.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it went'**
+  String get whereItWent;
+
+  /// No description provided for @whereItCameFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it came from'**
+  String get whereItCameFrom;
+
+  /// No description provided for @otherColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories after the top three share one colour in the chart.'**
+  String get otherColour;
+
+  /// No description provided for @noSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending in this period'**
+  String get noSpending;
+
+  /// No description provided for @noIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'No income in this period'**
+  String get noIncome;
+
+  /// No description provided for @noDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another period, or add a record.'**
+  String get noDataBody;
+
+  /// No description provided for @budgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgets;
+
+  /// No description provided for @budgetsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly spending limits'**
+  String get budgetsRow;
+
+  /// No description provided for @goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get goals;
+
+  /// No description provided for @goalsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you\'ve set aside'**
+  String get goalsRow;
+
+  /// No description provided for @budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get budget;
+
+  /// No description provided for @createBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Create budget'**
+  String get createBudget;
+
+  /// No description provided for @noBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets this month'**
+  String get noBudgets;
+
+  /// No description provided for @noBudgetsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit for all spending or for one category.'**
+  String get noBudgetsBody;
+
+  /// No description provided for @copyLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy last month\'s budget'**
+  String get copyLastMonth;
+
+  /// No description provided for @nothingToCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month has no budgets to copy.'**
+  String get nothingToCopy;
+
+  /// No description provided for @copyClashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} already has {count, plural, =1{1 budget} other{{count} budgets}}'**
+  String copyClashTitle(String month, int count);
+
+  /// No description provided for @copyClashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None of them match last month. The missing ones will be added.} =1{1 matches last month. Keep it, or replace it with last month’s limit?} other{{count} match last month. Keep them, or replace them with last month’s limits?}}'**
+  String copyClashBody(int count);
+
+  /// No description provided for @copyKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine and add missing'**
+  String get copyKeep;
+
+  /// No description provided for @copyReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace matching'**
+  String get copyReplace;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No budgets needed copying.} =1{1 budget copied.} other{{count} budgets copied.}} No transactions were added.'**
+  String copied(int count);
+
+  /// No description provided for @copySkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped because archived: {names}.'**
+  String copySkipped(String names);
+
+  /// No description provided for @overallBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get overallBudget;
+
+  /// No description provided for @categoryBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get categoryBudgets;
+
+  /// No description provided for @allSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'All spending'**
+  String get allSpending;
+
+  /// No description provided for @usedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} ({percent})'**
+  String usedOf(String used, String limit, String percent);
+
+  /// No description provided for @left.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String left(String amount);
+
+  /// No description provided for @overBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String overBy(String amount);
+
+  /// No description provided for @changeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change limit'**
+  String get changeLimit;
+
+  /// No description provided for @removeBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove budget'**
+  String get removeBudget;
+
+  /// No description provided for @removeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeLabel;
+
+  /// No description provided for @removeBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this budget?'**
+  String get removeBudgetTitle;
+
+  /// No description provided for @removeBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transactions stay as they are.'**
+  String get removeBudgetBody;
+
+  /// No description provided for @noExpensesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching expenses this month.'**
+  String get noExpensesYet;
+
+  /// No description provided for @latest100.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the latest 100. See the rest in Ledger.'**
+  String get latest100;
+
+  /// No description provided for @budgetFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget for'**
+  String get budgetFor;
+
+  /// No description provided for @monthlyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get monthlyLimit;
+
+  /// No description provided for @budgetExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This month already has a budget for that. Change its limit instead.'**
+  String get budgetExists;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get goal;
+
+  /// No description provided for @createGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create goal'**
+  String get createGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @noGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goals yet'**
+  String get noGoals;
+
+  /// No description provided for @goalsExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you\'ve set aside. No money moves, and your recorded balance doesn\'t change.'**
+  String get goalsExplain;
+
+  /// No description provided for @goalName.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you saving for?'**
+  String get goalName;
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get goalTarget;
+
+  /// No description provided for @goalDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date (optional)'**
+  String get goalDate;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get clearDate;
+
+  /// No description provided for @savedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target} ({percent})'**
+  String savedOf(String saved, String target, String percent);
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalReached;
+
+  /// No description provided for @byDate.
+  ///
+  /// In en, this message translates to:
+  /// **'By {date}'**
+  String byDate(String date);
+
+  /// No description provided for @logSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Log savings'**
+  String get logSavings;
+
+  /// No description provided for @recordWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Record withdrawal'**
+  String get recordWithdrawal;
+
+  /// No description provided for @notEnoughSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s more than you have saved toward this goal.'**
+  String get notEnoughSaved;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @savedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedLabel;
+
+  /// No description provided for @withdrawnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get withdrawnLabel;
+
+  /// No description provided for @deleteGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteGoalTitle(String name);
+
+  /// No description provided for @deleteGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its savings history goes too. Your ledger doesn\'t change. This can\'t be undone.'**
+  String get deleteGoalBody;
+
+  /// No description provided for @showPip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Pip'**
+  String get showPip;
+
+  /// No description provided for @showPipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your companion on Home and Quest'**
+  String get showPipHint;
+
+  /// No description provided for @yourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get yourData;
+
+  /// No description provided for @dataRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup, export and delete'**
+  String get dataRow;
+
+  /// No description provided for @dataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are stored only on this device. If you lose it without a backup, they are gone.'**
+  String get dataIntro;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One file with everything, locked with a passphrase you choose.'**
+  String get backupBody;
+
+  /// No description provided for @createBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup'**
+  String get createBackup;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get restoreBackup;
+
+  /// No description provided for @spreadsheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheet'**
+  String get spreadsheet;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @csvWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'A CSV file is not encrypted. Anyone who opens it can read it.'**
+  String get csvWarning;
+
+  /// No description provided for @deleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get deleteAll;
+
+  /// No description provided for @deleteAllHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes every record, goal, setting and all XP from this device.'**
+  String get deleteAllHint;
+
+  /// No description provided for @deleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything on this device?'**
+  String get deleteAllTitle;
+
+  /// No description provided for @deleteAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Records, budgets, goals, settings and XP will be removed. Backups and CSV files you saved elsewhere stay where they are.'**
+  String get deleteAllBody;
+
+  /// No description provided for @deleteAllSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get deleteAllSure;
+
+  /// No description provided for @cannotUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get cannotUndo;
+
+  /// No description provided for @passphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase'**
+  String get passphrase;
+
+  /// No description provided for @passphraseAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase again'**
+  String get passphraseAgain;
+
+  /// No description provided for @passphraseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a few words you\'ll remember. If you forget it, no one can open the backup.'**
+  String get passphraseHelp;
+
+  /// No description provided for @passphraseAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the passphrase you chose for this backup.'**
+  String get passphraseAsk;
+
+  /// No description provided for @passphraseShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {count} characters.'**
+  String passphraseShort(int count);
+
+  /// No description provided for @passphraseEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the passphrase.'**
+  String get passphraseEmpty;
+
+  /// No description provided for @passphraseDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'The two don\'t match.'**
+  String get passphraseDiffers;
+
+  /// No description provided for @showPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Show passphrase'**
+  String get showPassphrase;
+
+  /// No description provided for @working.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get working;
+
+  /// No description provided for @encrypting.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting…'**
+  String get encrypting;
+
+  /// No description provided for @checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the backup…'**
+  String get checking;
+
+  /// No description provided for @fileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get fileSaved;
+
+  /// No description provided for @fileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That file couldn\'t be saved or opened. Your records are unchanged.'**
+  String get fileFailed;
+
+  /// No description provided for @backupUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t a backup PocketQuest can read. Your records are unchanged.'**
+  String get backupUnreadable;
+
+  /// No description provided for @backupLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong passphrase, or the file is damaged. Your records are unchanged.'**
+  String get backupLocked;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your records?'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup from {date} has {entries, plural, =1{1 transaction} other{{entries} transactions}}, {budgets, plural, =1{1 budget} other{{budgets} budgets}} and {goals, plural, =1{1 goal} other{{goals} goals}}. It replaces everything here now.'**
+  String restoreBody(String date, int entries, int budgets, int goals);
+
+  /// No description provided for @replaceRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replaceRecords;
+
+  /// No description provided for @restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restored;
+
+  /// No description provided for @appLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get appLock;
+
+  /// No description provided for @lockOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get lockOn;
+
+  /// No description provided for @lockOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get lockOff;
+
+  /// No description provided for @lockIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for this phone\'s fingerprint, face or screen lock before showing your ledger.'**
+  String get lockIntro;
+
+  /// No description provided for @lockWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock after leaving the app'**
+  String get lockWhen;
+
+  /// No description provided for @lockAtOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get lockAtOnce;
+
+  /// No description provided for @lockAfterMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'After 1 minute'**
+  String get lockAfterMinute;
+
+  /// No description provided for @lockAfter5.
+  ///
+  /// In en, this message translates to:
+  /// **'After 5 minutes'**
+  String get lockAfter5;
+
+  /// No description provided for @lockUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a screen lock in your phone settings first.'**
+  String get lockUnavailable;
+
+  /// No description provided for @lockUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock was not changed.'**
+  String get lockUnchanged;
+
+  /// No description provided for @lockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PocketQuest is locked'**
+  String get lockedTitle;
+
+  /// No description provided for @unlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get unlock;
+
+  /// No description provided for @unlockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock PocketQuest'**
+  String get unlockReason;
+
+  /// No description provided for @lockLost.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no screen lock right now. Set one up in phone settings, then try again.'**
+  String get lockLost;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and about'**
+  String get about;
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String version(String version);
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'PocketQuest records personal expenses and income. It does not hold or transfer money. Virtual XP is not redeemable. Your records are encrypted and stored only on this device.'**
+  String get aboutBody;
+
+  /// No description provided for @policyOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy online'**
+  String get policyOnline;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get support;
+
+  /// No description provided for @supportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a public page. Leave out financial details.'**
+  String get supportHint;
+
+  /// No description provided for @licences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get licences;
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link couldn\'t be opened.'**
+  String get linkFailed;
+
+  /// No description provided for @startOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete and start again'**
+  String get startOver;
+
+  /// No description provided for @startOverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The locked records on this phone will be deleted. If you have a backup, you can restore it afterwards from Settings, Your data.'**
+  String get startOverBody;
 }
 
 class _AppLocalizationsDelegate

@@ -3,15 +3,22 @@ import 'package:go_router/go_router.dart';
 
 import '../core/database/tables.dart';
 import '../core/widgets/state_message.dart';
+import '../features/about/about_screen.dart';
 import '../features/account/account_screens.dart';
 import '../features/age/age_screen.dart';
 import '../features/categories/categories_screen.dart';
+import '../features/data/data_screen.dart';
+import '../features/goals/goal_screens.dart';
 import '../features/home/home_screen.dart';
+import '../features/insights/budget_screens.dart';
+import '../features/insights/insights_screen.dart';
 import '../features/ledger/entry_detail_screen.dart';
 import '../features/ledger/entry_editor_screen.dart';
 import '../features/ledger/ledger_screen.dart';
+import '../features/lock/lock_screens.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/quest/quest_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../l10n/app_localizations.dart';
 import 'gate.dart';
@@ -29,8 +36,8 @@ GoRouter buildRouter(AppGate gate, {String initialLocation = '/home'}) =>
             for (final (path, screen) in <(String, Widget)>[
               ('/home', const HomeScreen()),
               ('/ledger', const LedgerScreen()),
-              ('/insights', _NotBuilt((t) => t.navInsights)),
-              ('/quest', _NotBuilt((t) => t.navQuest)),
+              ('/insights', const InsightsScreen()),
+              ('/quest', const QuestScreen()),
             ])
               StatefulShellBranch(
                 routes: [GoRoute(path: path, builder: (_, _) => screen)],
@@ -38,6 +45,7 @@ GoRouter buildRouter(AppGate gate, {String initialLocation = '/home'}) =>
           ],
         ),
         _page('/age', (_) => const AgeScreen()),
+        _page('/too-young', (_) => const TooYoungScreen()),
         _page('/onboarding', (_) => const OnboardingScreen()),
         _page('/setup', (_) => const ProfileScreen()),
         _page(
@@ -56,8 +64,22 @@ GoRouter buildRouter(AppGate gate, {String initialLocation = '/home'}) =>
           '/transactions/:id/edit',
           (state) => EditEntryScreen(id: state.pathParameters['id']!),
         ),
+        _page('/insights/budgets', (_) => const BudgetsScreen()),
+        _page(
+          '/insights/budgets/:id',
+          (state) => BudgetDetailScreen(id: state.pathParameters['id']!),
+        ),
+        _page('/insights/goals', (_) => const GoalsScreen()),
+        _page(
+          '/insights/goals/:id',
+          (state) => GoalDetailScreen(id: state.pathParameters['id']!),
+        ),
+        _page('/quest/achievements', (_) => const MilestonesScreen()),
         _page('/settings', (_) => const SettingsScreen(), name: 'settings'),
         _page('/settings/profile', (_) => const EditProfileScreen()),
+        _page('/settings/data', (_) => const DataScreen()),
+        _page('/settings/lock', (_) => const LockSettingsScreen()),
+        _page('/settings/about', (_) => const AboutScreen()),
         _page('/settings/categories', (_) => const CategoriesScreen()),
         for (final (path, kind) in [
           ('login', AccountScreenKind.logIn),
@@ -84,23 +106,3 @@ GoRoute _page(
   Widget Function(GoRouterState state) build, {
   String? name,
 }) => GoRoute(path: path, name: name, builder: (_, state) => build(state));
-
-/// Stands in until each screen's phase lands; none may remain at release.
-class _NotBuilt extends StatelessWidget {
-  const _NotBuilt(this.title);
-
-  final String Function(AppLocalizations t) title;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(title(t))),
-      body: StateMessage(
-        icon: Icons.construction,
-        title: t.notBuiltTitle,
-        body: t.notBuiltBody,
-      ),
-    );
-  }
-}

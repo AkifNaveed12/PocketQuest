@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../app/theme.dart';
+import '../../l10n/app_localizations.dart';
+
 /// Approved built-in icons. Keys are stored in the database, so never rename one.
 const categoryIcons = <String, IconData>{
   'food': Icons.restaurant,
@@ -24,3 +27,42 @@ const categoryIcons = <String, IconData>{
 };
 
 IconData categoryIcon(String key) => categoryIcons[key] ?? Icons.more_horiz;
+
+class IconPicker extends StatelessWidget {
+  const IconPicker({super.key, required this.selected, required this.onPicked});
+
+  final String selected;
+  final ValueChanged<String> onPicked;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          AppLocalizations.of(context).icon,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: Space.sm),
+        Wrap(
+          children: [
+            for (final MapEntry(:key, value: icon) in categoryIcons.entries)
+              IconButton(
+                tooltip: key,
+                isSelected: key == selected,
+                style: key != selected
+                    ? null
+                    : IconButton.styleFrom(
+                        backgroundColor: scheme.primaryContainer,
+                        side: BorderSide(color: scheme.primary, width: 2),
+                      ),
+                icon: Icon(icon),
+                onPressed: () => onPicked(key),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}

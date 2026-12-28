@@ -1,71 +1,584 @@
 {
   "@@locale": "en",
   "appTitle": "PocketQuest",
-  "navHome": "Home", "navLedger": "Ledger", "navAdd": "Add", "navInsights": "Insights", "navQuest": "Quest",
+  "navHome": "Home",
+  "navLedger": "Ledger",
+  "navAdd": "Add",
+  "navInsights": "Insights",
+  "navQuest": "Quest",
   "settings": "Settings",
-  "notBuiltTitle": "Not built yet",
-  "notBuiltBody": "This screen is part of a later phase.",
   "notFoundTitle": "This page is no longer available",
-  "backToHome": "Back to home", "backToLedger": "Back to ledger", "backToSettings": "Back to settings",
-  "tryAgain": "Try again", "cancel": "Cancel", "save": "Save", "edit": "Edit", "delete": "Delete", "next": "Next", "skip": "Skip", "continueLabel": "Continue",
+  "backToHome": "Back to home",
+  "backToLedger": "Back to ledger",
+  "backToSettings": "Back to settings",
+  "tryAgain": "Try again",
+  "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete",
+  "next": "Next",
+  "skip": "Skip",
+  "continueLabel": "Continue",
   "saveFailed": "That didn't save. Nothing was changed. Try again.",
   "loadFailed": "Your records couldn't be read. They have not been deleted.",
   "ledgerLockedTitle": "Your ledger can't be opened",
   "ledgerKeyMissing": "This phone no longer has the key that unlocks your records. Nothing has been deleted.",
   "ledgerOpenFailed": "Something went wrong while opening your records. Nothing has been deleted.",
   "ageTitle": "When were you born?",
-  "ageBody": "We only keep your age group, and only on this device.",
-  "ageMonth": "Month", "ageYear": "Year",
+  "ageBody": "We don't save your birth date, and your answer stays on this device.",
+  "ageMonth": "Month",
+  "ageYear": "Year",
   "ageInvalid": "Enter a month and a year in the past.",
-  "onboard1Title": "Make every rupee count", "onboard1Body": "Record your money by hand. No bank connection or account needed.",
-  "onboard2Title": "Remember where it went", "onboard2Body": "Add a note to any entry, then search it later.",
-  "onboard3Title": "Small habits, big progress", "onboard3Body": "Recording earns virtual XP. It has no cash value.",
-  "onboardPage": "Page {page} of 3", "@onboardPage": {"placeholders": {"page": {"type": "int"}}},
-  "setupTitle": "Make it yours", "profileTitle": "Your profile",
+  "onboard1Title": "Make every coin count",
+  "onboard1Body": "Record your money by hand. No bank connection or account needed.",
+  "onboard2Title": "Remember where it went",
+  "onboard2Body": "Add a note to any entry, then search it later.",
+  "onboard3Title": "Small habits, big progress",
+  "onboard3Body": "Recording earns virtual XP. It has no cash value.",
+  "onboardPage": "Page {page} of 3",
+  "@onboardPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "setupTitle": "Make it yours",
+  "profileTitle": "Your profile",
   "setupPrivacy": "Your records stay on this device.",
-  "nameLabel": "Name (optional)", "currencyLabel": "Currency",
+  "nameLabel": "Name (optional)",
+  "currencyLabel": "Currency",
   "currencyLocked": "Currency can't change once you have records, because amounts are never converted.",
   "openingLabel": "Starting balance (optional)",
   "openingHelp": "What you had before your first entry. Use a minus sign if you owed money.",
   "openingEditHelp": "Changing this changes your recorded balance.",
   "startButton": "Start my ledger",
-  "currencyPkr": "Pakistani rupee (PKR)", "currencyUsd": "US dollar (USD)", "currencyGbp": "British pound (GBP)", "currencyEur": "Euro (EUR)",
+  "currencyPkr": "Pakistani rupee (PKR)",
+  "currencyUsd": "US dollar (USD)",
+  "currencyGbp": "British pound (GBP)",
+  "currencyEur": "Euro (EUR)",
   "homeTitle": "Your ledger",
-  "homeGreeting": "Hi, {name}", "@homeGreeting": {"placeholders": {"name": {"type": "String"}}},
-  "recordedBalance": "Recorded balance", "allTimeIncome": "All-time income", "allTimeExpenses": "All-time expenses",
-  "addExpense": "Add expense", "addIncome": "Add income",
-  "recentActivity": "Recent activity", "viewAll": "View all",
-  "emptyLedgerTitle": "Start your ledger", "emptyLedgerBody": "Your first expense or income will show up here.",
-  "expense": "Expense", "income": "Income", "expenses": "Expenses", "all": "All",
-  "editEntry": "Edit transaction", "saveExpense": "Save expense", "saveIncome": "Save income", "saveChanges": "Save changes",
-  "amountLabel": "Amount", "category": "Category", "chooseCategory": "Choose a category.",
-  "descriptionLabel": "Description (optional)", "notesLabel": "Notes (optional)",
-  "dateLabel": "Date", "timeLabel": "Time",
-  "expenseSaved": "Expense saved", "incomeSaved": "Income saved", "changesSaved": "Changes saved",
-  "amountEmpty": "Enter an amount.", "amountInvalid": "Use numbers only, like 350.25.", "amountNotPositive": "Enter an amount greater than zero.",
-  "amountDecimals": "Use up to 2 decimal places.", "amountTooLarge": "That amount is too large.",
-  "discardTitle": "Discard unsaved changes?", "discard": "Discard", "keepEditing": "Keep editing",
-  "searchHint": "Search descriptions, notes, categories", "clearSearch": "Clear search",
-  "thisMonth": "This month", "thisWeek": "This week", "thisYear": "This year", "date": "Date", "anyDate": "Any date", "anyCategory": "Any category",
+  "homeGreeting": "Hi, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordedBalance": "Recorded balance",
+  "allTimeIncome": "All-time income",
+  "allTimeExpenses": "All-time expenses",
+  "addExpense": "Add expense",
+  "addIncome": "Add income",
+  "recentActivity": "Recent activity",
+  "viewAll": "View all",
+  "emptyLedgerTitle": "Start your ledger",
+  "emptyLedgerBody": "Your first expense or income will show up here.",
+  "expense": "Expense",
+  "income": "Income",
+  "expenses": "Expenses",
+  "all": "All",
+  "editEntry": "Edit transaction",
+  "saveExpense": "Save expense",
+  "saveIncome": "Save income",
+  "saveChanges": "Save changes",
+  "amountLabel": "Amount",
+  "category": "Category",
+  "chooseCategory": "Choose a category.",
+  "descriptionLabel": "Description (optional)",
+  "notesLabel": "Notes (optional)",
+  "dateLabel": "Date",
+  "timeLabel": "Time",
+  "expenseSaved": "Expense saved",
+  "incomeSaved": "Income saved",
+  "changesSaved": "Changes saved",
+  "amountEmpty": "Enter an amount.",
+  "amountInvalid": "Use numbers only, like 350.25.",
+  "amountNotPositive": "Enter an amount greater than zero.",
+  "amountDecimals": "Use up to 2 decimal places.",
+  "amountTooLarge": "That amount is too large.",
+  "discardTitle": "Discard unsaved changes?",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
+  "searchHint": "Search descriptions, notes, categories",
+  "clearSearch": "Clear search",
+  "thisMonth": "This month",
+  "thisWeek": "This week",
+  "thisYear": "This year",
+  "date": "Date",
+  "anyDate": "Any date",
+  "anyCategory": "Any category",
   "clearFilters": "Clear filters",
-  "totalsAll": "All entries", "totalsFiltered": "Matching entries",
-  "noMatchesTitle": "Nothing matches", "noMatchesBody": "Try a different search or clear the filters.",
-  "today": "Today", "yesterday": "Yesterday",
-  "entryTitle": "Transaction", "entryGone": "This transaction is no longer available", "notes": "Notes",
-  "deleteExpenseTitle": "Delete this expense?", "deleteIncomeTitle": "Delete this income?",
-  "deleteBody": "{title}, {amount}. Your balance will change. This can't be undone.", "@deleteBody": {"placeholders": {"title": {"type": "String"}, "amount": {"type": "String"}}},
+  "totalsAll": "All entries",
+  "totalsFiltered": "Matching entries",
+  "noMatchesTitle": "Nothing matches",
+  "noMatchesBody": "Try a different search or clear the filters.",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "entryTitle": "Transaction",
+  "entryGone": "This transaction is no longer available",
+  "notes": "Notes",
+  "deleteExpenseTitle": "Delete this expense?",
+  "deleteIncomeTitle": "Delete this income?",
+  "deleteBody": "{title}, {amount}. Your balance will change. This can't be undone.",
+  "@deleteBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "deleted": "Deleted",
-  "categories": "Categories", "addCategory": "Add category", "editCategory": "Edit category", "categoryName": "Name", "icon": "Icon",
-  "categoryNameEmpty": "Enter a name.", "categoryDuplicate": "You already have a category with this name.",
-  "categoryArchivedDuplicate": "An archived category has this name.", "restoreIt": "Restore it",
-  "archive": "Archive", "restore": "Restore", "archived": "Archived",
-  "archiveTitle": "Archive {name}?", "@archiveTitle": {"placeholders": {"name": {"type": "String"}}},
+  "categories": "Categories",
+  "addCategory": "Add category",
+  "editCategory": "Edit category",
+  "categoryName": "Name",
+  "icon": "Icon",
+  "categoryNameEmpty": "Enter a name.",
+  "categoryDuplicate": "You already have a category with this name.",
+  "categoryArchivedDuplicate": "An archived category has this name.",
+  "restoreIt": "Restore it",
+  "archive": "Archive",
+  "restore": "Restore",
+  "archived": "Archived",
+  "archiveTitle": "Archive {name}?",
+  "@archiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "archiveBody": "It won't be offered for new entries. Past entries keep it.",
-  "moreFor": "Options for {name}", "@moreFor": {"placeholders": {"name": {"type": "String"}}},
-  "appearance": "Appearance", "themeSystem": "Same as phone", "themeLight": "Light", "themeDark": "Dark",
+  "moreFor": "Options for {name}",
+  "@moreFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appearance": "Appearance",
+  "themeSystem": "Same as phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
   "profileRow": "Profile, currency and starting balance",
-  "account": "Account", "accountUnavailable": "Not available in this version",
+  "account": "Account",
+  "accountUnavailable": "Not available in this version",
   "accountNotice": "Accounts are not available in this version. Your records are stored on this device only.",
-  "logIn": "Log in", "signUp": "Sign up", "forgotPassword": "Forgot password", "createAccount": "Create account", "sendResetLink": "Send reset link",
-  "email": "Email", "password": "Password", "confirmPassword": "Confirm password"
+  "logIn": "Log in",
+  "signUp": "Sign up",
+  "forgotPassword": "Forgot password",
+  "createAccount": "Create account",
+  "sendResetLink": "Send reset link",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "tooYoungTitle": "PocketQuest isn't available for you yet",
+  "tooYoungBody": "Thanks for answering. Nothing else is needed, and your birth month and year were not saved.",
+  "habits": "Habits",
+  "habitDone": "Done",
+  "habitRecord": "Record something today",
+  "habitReview": "Look at Insights this week",
+  "xpReward": "+{points} XP",
+  "@xpReward": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "levelNumber": "Level {level}",
+  "@levelNumber": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "totalXp": "{xp} XP in total",
+  "@totalXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpToNext": "{xp} XP to level {level}",
+  "@xpToNext": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "topLevel": "You have reached the top level.",
+  "xpNoCash": "Virtual XP has no cash value.",
+  "outfits": "Outfits",
+  "outfitNone": "No outfit",
+  "outfitScarf": "Scarf",
+  "outfitGlasses": "Glasses",
+  "outfitCap": "Cap",
+  "outfitCape": "Cape",
+  "wearing": "Wearing",
+  "wear": "Wear",
+  "unlocksAt": "Unlocks at level {level}",
+  "@unlocksAt": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "milestones": "Milestones",
+  "milestonesEarned": "{earned} of {total} earned",
+  "@milestonesEarned": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressOf": "{count} of {target} so far.",
+  "@progressOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "earnedOn": "Earned {date}",
+  "@earnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "msFirstEntry": "First record",
+  "msFirstEntryHow": "Record any income or expense.",
+  "msDays": "{days} recording days",
+  "@msDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "msDaysHow": "Record something on {days} different days.",
+  "@msDaysHow": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "msFirstIncome": "First income",
+  "msFirstIncomeHow": "Record an income.",
+  "msFirstExpense": "First expense",
+  "msFirstExpenseHow": "Record an expense.",
+  "msCategory": "Your own category",
+  "msCategoryHow": "Add a category.",
+  "msReview": "First review",
+  "msReviewHow": "Open Insights in a week with a record.",
+  "msReviews3": "Three weekly reviews",
+  "msReviews3How": "Review Insights in three different weeks.",
+  "msBudget": "First budget",
+  "msBudgetHow": "Create a budget.",
+  "msGoal": "First goal",
+  "msGoalHow": "Create a savings goal.",
+  "msGoalLogs": "Steady saver",
+  "msGoalLogsHow": "Log savings on one goal four times.",
+  "expenseSavedXp": "Expense saved. +{points} XP",
+  "@expenseSavedXp": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "incomeSavedXp": "Income saved. +{points} XP",
+  "@incomeSavedXp": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewDone": "Weekly review done. +{points} XP",
+  "@reviewDone": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "previousPeriod": "Previous",
+  "nextPeriod": "Next",
+  "week": "Week",
+  "month": "Month",
+  "year": "Year",
+  "net": "Net",
+  "byDay": "By day",
+  "byMonth": "By month",
+  "highest": "Highest: {when}, {amount}",
+  "@highest": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "showAmounts": "Show amounts as a list",
+  "whereItWent": "Where it went",
+  "whereItCameFrom": "Where it came from",
+  "otherColour": "Categories after the top three share one colour in the chart.",
+  "noSpending": "No spending in this period",
+  "noIncome": "No income in this period",
+  "noDataBody": "Choose another period, or add a record.",
+  "budgets": "Budgets",
+  "budgetsRow": "Monthly spending limits",
+  "goals": "Savings goals",
+  "goalsRow": "Track what you've set aside",
+  "budget": "Budget",
+  "createBudget": "Create budget",
+  "noBudgets": "No budgets this month",
+  "noBudgetsBody": "Set a limit for all spending or for one category.",
+  "copyLastMonth": "Copy last month's budget",
+  "nothingToCopy": "Last month has no budgets to copy.",
+  "copyClashTitle": "{month} already has {count, plural, =1{1 budget} other{{count} budgets}}",
+  "@copyClashTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copyClashBody": "{count, plural, =0{None of them match last month. The missing ones will be added.} =1{1 matches last month. Keep it, or replace it with last month’s limit?} other{{count} match last month. Keep them, or replace them with last month’s limits?}}",
+  "@copyClashBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copyKeep": "Keep mine and add missing",
+  "copyReplace": "Replace matching",
+  "copied": "{count, plural, =0{No budgets needed copying.} =1{1 budget copied.} other{{count} budgets copied.}} No transactions were added.",
+  "@copied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copySkipped": "Skipped because archived: {names}.",
+  "@copySkipped": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "overallBudget": "Overall",
+  "categoryBudgets": "By category",
+  "allSpending": "All spending",
+  "usedOf": "{used} of {limit} ({percent})",
+  "@usedOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "left": "{amount} left",
+  "@left": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "overBy": "Over by {amount}",
+  "@overBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeLimit": "Change limit",
+  "removeBudget": "Remove budget",
+  "removeLabel": "Remove",
+  "removeBudgetTitle": "Remove this budget?",
+  "removeBudgetBody": "Your transactions stay as they are.",
+  "noExpensesYet": "No matching expenses this month.",
+  "latest100": "Showing the latest 100. See the rest in Ledger.",
+  "budgetFor": "Budget for",
+  "monthlyLimit": "Monthly limit",
+  "budgetExists": "This month already has a budget for that. Change its limit instead.",
+  "goBack": "Go back",
+  "goal": "Goal",
+  "createGoal": "Create goal",
+  "editGoal": "Edit goal",
+  "noGoals": "No savings goals yet",
+  "goalsExplain": "Track what you've set aside. No money moves, and your recorded balance doesn't change.",
+  "goalName": "What are you saving for?",
+  "goalTarget": "Target amount",
+  "goalDate": "Target date (optional)",
+  "clearDate": "Clear date",
+  "savedOf": "{saved} of {target} ({percent})",
+  "@savedOf": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Goal reached",
+  "byDate": "By {date}",
+  "@byDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "logSavings": "Log savings",
+  "recordWithdrawal": "Record withdrawal",
+  "notEnoughSaved": "That's more than you have saved toward this goal.",
+  "history": "History",
+  "savedLabel": "Saved",
+  "withdrawnLabel": "Withdrawn",
+  "deleteGoalTitle": "Delete {name}?",
+  "@deleteGoalTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteGoalBody": "Its savings history goes too. Your ledger doesn't change. This can't be undone.",
+  "showPip": "Show Pip",
+  "showPipHint": "Your companion on Home and Quest",
+  "yourData": "Your data",
+  "dataRow": "Backup, export and delete",
+  "dataIntro": "Your records are stored only on this device. If you lose it without a backup, they are gone.",
+  "backupTitle": "Encrypted backup",
+  "backupBody": "One file with everything, locked with a passphrase you choose.",
+  "createBackup": "Create backup",
+  "restoreBackup": "Restore backup",
+  "spreadsheet": "Spreadsheet",
+  "exportCsv": "Export CSV",
+  "csvWarning": "A CSV file is not encrypted. Anyone who opens it can read it.",
+  "deleteAll": "Delete all data",
+  "deleteAllHint": "Removes every record, goal, setting and all XP from this device.",
+  "deleteAllTitle": "Delete everything on this device?",
+  "deleteAllBody": "Records, budgets, goals, settings and XP will be removed. Backups and CSV files you saved elsewhere stay where they are.",
+  "deleteAllSure": "Are you sure?",
+  "cannotUndo": "This can't be undone.",
+  "passphrase": "Passphrase",
+  "passphraseAgain": "Passphrase again",
+  "passphraseHelp": "Use a few words you'll remember. If you forget it, no one can open the backup.",
+  "passphraseAsk": "Enter the passphrase you chose for this backup.",
+  "passphraseShort": "Use at least {count} characters.",
+  "@passphraseShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passphraseEmpty": "Enter the passphrase.",
+  "passphraseDiffers": "The two don't match.",
+  "showPassphrase": "Show passphrase",
+  "working": "Working…",
+  "encrypting": "Encrypting…",
+  "checking": "Checking the backup…",
+  "fileSaved": "File saved",
+  "fileFailed": "That file couldn't be saved or opened. Your records are unchanged.",
+  "backupUnreadable": "This isn't a backup PocketQuest can read. Your records are unchanged.",
+  "backupLocked": "Wrong passphrase, or the file is damaged. Your records are unchanged.",
+  "restoreTitle": "Replace your records?",
+  "restoreBody": "This backup from {date} has {entries, plural, =1{1 transaction} other{{entries} transactions}}, {budgets, plural, =1{1 budget} other{{budgets} budgets}} and {goals, plural, =1{1 goal} other{{goals} goals}}. It replaces everything here now.",
+  "@restoreBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "entries": {
+        "type": "int"
+      },
+      "budgets": {
+        "type": "int"
+      },
+      "goals": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceRecords": "Replace",
+  "restored": "Backup restored",
+  "appLock": "App lock",
+  "lockOn": "On",
+  "lockOff": "Off",
+  "lockIntro": "Ask for this phone's fingerprint, face or screen lock before showing your ledger.",
+  "lockWhen": "Lock after leaving the app",
+  "lockAtOnce": "Immediately",
+  "lockAfterMinute": "After 1 minute",
+  "lockAfter5": "After 5 minutes",
+  "lockUnavailable": "Set up a screen lock in your phone settings first.",
+  "lockUnchanged": "App lock was not changed.",
+  "lockedTitle": "PocketQuest is locked",
+  "unlock": "Unlock",
+  "unlockReason": "Unlock PocketQuest",
+  "lockLost": "This phone has no screen lock right now. Set one up in phone settings, then try again.",
+  "about": "Privacy and about",
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBody": "PocketQuest records personal expenses and income. It does not hold or transfer money. Virtual XP is not redeemable. Your records are encrypted and stored only on this device.",
+  "policyOnline": "Privacy policy online",
+  "support": "Get help",
+  "supportHint": "Opens a public page. Leave out financial details.",
+  "licences": "Open-source licences",
+  "linkFailed": "The link couldn't be opened.",
+  "startOver": "Delete and start again",
+  "startOverBody": "The locked records on this phone will be deleted. If you have a backup, you can restore it afterwards from Settings, Your data."
 }

@@ -30,12 +30,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get notBuiltTitle => 'Not built yet';
-
-  @override
-  String get notBuiltBody => 'This screen is part of a later phase.';
-
-  @override
   String get notFoundTitle => 'This page is no longer available';
 
   @override
@@ -93,7 +87,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ageTitle => 'When were you born?';
 
   @override
-  String get ageBody => 'We only keep your age group, and only on this device.';
+  String get ageBody =>
+      'We don\'t save your birth date, and your answer stays on this device.';
 
   @override
   String get ageMonth => 'Month';
@@ -105,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ageInvalid => 'Enter a month and a year in the past.';
 
   @override
-  String get onboard1Title => 'Make every rupee count';
+  String get onboard1Title => 'Make every coin count';
 
   @override
   String get onboard1Body =>
@@ -453,4 +448,653 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmPassword => 'Confirm password';
+
+  @override
+  String get tooYoungTitle => 'PocketQuest isn\'t available for you yet';
+
+  @override
+  String get tooYoungBody =>
+      'Thanks for answering. Nothing else is needed, and your birth month and year were not saved.';
+
+  @override
+  String get habits => 'Habits';
+
+  @override
+  String get habitDone => 'Done';
+
+  @override
+  String get habitRecord => 'Record something today';
+
+  @override
+  String get habitReview => 'Look at Insights this week';
+
+  @override
+  String xpReward(int points) {
+    return '+$points XP';
+  }
+
+  @override
+  String levelNumber(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String totalXp(int xp) {
+    return '$xp XP in total';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '$xp XP to level $level';
+  }
+
+  @override
+  String get topLevel => 'You have reached the top level.';
+
+  @override
+  String get xpNoCash => 'Virtual XP has no cash value.';
+
+  @override
+  String get outfits => 'Outfits';
+
+  @override
+  String get outfitNone => 'No outfit';
+
+  @override
+  String get outfitScarf => 'Scarf';
+
+  @override
+  String get outfitGlasses => 'Glasses';
+
+  @override
+  String get outfitCap => 'Cap';
+
+  @override
+  String get outfitCape => 'Cape';
+
+  @override
+  String get wearing => 'Wearing';
+
+  @override
+  String get wear => 'Wear';
+
+  @override
+  String unlocksAt(int level) {
+    return 'Unlocks at level $level';
+  }
+
+  @override
+  String get milestones => 'Milestones';
+
+  @override
+  String milestonesEarned(int earned, int total) {
+    return '$earned of $total earned';
+  }
+
+  @override
+  String progressOf(int count, int target) {
+    return '$count of $target so far.';
+  }
+
+  @override
+  String earnedOn(String date) {
+    return 'Earned $date';
+  }
+
+  @override
+  String get msFirstEntry => 'First record';
+
+  @override
+  String get msFirstEntryHow => 'Record any income or expense.';
+
+  @override
+  String msDays(int days) {
+    return '$days recording days';
+  }
+
+  @override
+  String msDaysHow(int days) {
+    return 'Record something on $days different days.';
+  }
+
+  @override
+  String get msFirstIncome => 'First income';
+
+  @override
+  String get msFirstIncomeHow => 'Record an income.';
+
+  @override
+  String get msFirstExpense => 'First expense';
+
+  @override
+  String get msFirstExpenseHow => 'Record an expense.';
+
+  @override
+  String get msCategory => 'Your own category';
+
+  @override
+  String get msCategoryHow => 'Add a category.';
+
+  @override
+  String get msReview => 'First review';
+
+  @override
+  String get msReviewHow => 'Open Insights in a week with a record.';
+
+  @override
+  String get msReviews3 => 'Three weekly reviews';
+
+  @override
+  String get msReviews3How => 'Review Insights in three different weeks.';
+
+  @override
+  String get msBudget => 'First budget';
+
+  @override
+  String get msBudgetHow => 'Create a budget.';
+
+  @override
+  String get msGoal => 'First goal';
+
+  @override
+  String get msGoalHow => 'Create a savings goal.';
+
+  @override
+  String get msGoalLogs => 'Steady saver';
+
+  @override
+  String get msGoalLogsHow => 'Log savings on one goal four times.';
+
+  @override
+  String expenseSavedXp(int points) {
+    return 'Expense saved. +$points XP';
+  }
+
+  @override
+  String incomeSavedXp(int points) {
+    return 'Income saved. +$points XP';
+  }
+
+  @override
+  String reviewDone(int points) {
+    return 'Weekly review done. +$points XP';
+  }
+
+  @override
+  String get previousPeriod => 'Previous';
+
+  @override
+  String get nextPeriod => 'Next';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get net => 'Net';
+
+  @override
+  String get byDay => 'By day';
+
+  @override
+  String get byMonth => 'By month';
+
+  @override
+  String highest(String when, String amount) {
+    return 'Highest: $when, $amount';
+  }
+
+  @override
+  String get showAmounts => 'Show amounts as a list';
+
+  @override
+  String get whereItWent => 'Where it went';
+
+  @override
+  String get whereItCameFrom => 'Where it came from';
+
+  @override
+  String get otherColour =>
+      'Categories after the top three share one colour in the chart.';
+
+  @override
+  String get noSpending => 'No spending in this period';
+
+  @override
+  String get noIncome => 'No income in this period';
+
+  @override
+  String get noDataBody => 'Choose another period, or add a record.';
+
+  @override
+  String get budgets => 'Budgets';
+
+  @override
+  String get budgetsRow => 'Monthly spending limits';
+
+  @override
+  String get goals => 'Savings goals';
+
+  @override
+  String get goalsRow => 'Track what you\'ve set aside';
+
+  @override
+  String get budget => 'Budget';
+
+  @override
+  String get createBudget => 'Create budget';
+
+  @override
+  String get noBudgets => 'No budgets this month';
+
+  @override
+  String get noBudgetsBody =>
+      'Set a limit for all spending or for one category.';
+
+  @override
+  String get copyLastMonth => 'Copy last month\'s budget';
+
+  @override
+  String get nothingToCopy => 'Last month has no budgets to copy.';
+
+  @override
+  String copyClashTitle(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count budgets',
+      one: '1 budget',
+    );
+    return '$month already has $_temp0';
+  }
+
+  @override
+  String copyClashBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count match last month. Keep them, or replace them with last month’s limits?',
+      one:
+          '1 matches last month. Keep it, or replace it with last month’s limit?',
+      zero: 'None of them match last month. The missing ones will be added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get copyKeep => 'Keep mine and add missing';
+
+  @override
+  String get copyReplace => 'Replace matching';
+
+  @override
+  String copied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count budgets copied.',
+      one: '1 budget copied.',
+      zero: 'No budgets needed copying.',
+    );
+    return '$_temp0 No transactions were added.';
+  }
+
+  @override
+  String copySkipped(String names) {
+    return 'Skipped because archived: $names.';
+  }
+
+  @override
+  String get overallBudget => 'Overall';
+
+  @override
+  String get categoryBudgets => 'By category';
+
+  @override
+  String get allSpending => 'All spending';
+
+  @override
+  String usedOf(String used, String limit, String percent) {
+    return '$used of $limit ($percent)';
+  }
+
+  @override
+  String left(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String overBy(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get changeLimit => 'Change limit';
+
+  @override
+  String get removeBudget => 'Remove budget';
+
+  @override
+  String get removeLabel => 'Remove';
+
+  @override
+  String get removeBudgetTitle => 'Remove this budget?';
+
+  @override
+  String get removeBudgetBody => 'Your transactions stay as they are.';
+
+  @override
+  String get noExpensesYet => 'No matching expenses this month.';
+
+  @override
+  String get latest100 => 'Showing the latest 100. See the rest in Ledger.';
+
+  @override
+  String get budgetFor => 'Budget for';
+
+  @override
+  String get monthlyLimit => 'Monthly limit';
+
+  @override
+  String get budgetExists =>
+      'This month already has a budget for that. Change its limit instead.';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get goal => 'Goal';
+
+  @override
+  String get createGoal => 'Create goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get noGoals => 'No savings goals yet';
+
+  @override
+  String get goalsExplain =>
+      'Track what you\'ve set aside. No money moves, and your recorded balance doesn\'t change.';
+
+  @override
+  String get goalName => 'What are you saving for?';
+
+  @override
+  String get goalTarget => 'Target amount';
+
+  @override
+  String get goalDate => 'Target date (optional)';
+
+  @override
+  String get clearDate => 'Clear date';
+
+  @override
+  String savedOf(String saved, String target, String percent) {
+    return '$saved of $target ($percent)';
+  }
+
+  @override
+  String get goalReached => 'Goal reached';
+
+  @override
+  String byDate(String date) {
+    return 'By $date';
+  }
+
+  @override
+  String get logSavings => 'Log savings';
+
+  @override
+  String get recordWithdrawal => 'Record withdrawal';
+
+  @override
+  String get notEnoughSaved =>
+      'That\'s more than you have saved toward this goal.';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get savedLabel => 'Saved';
+
+  @override
+  String get withdrawnLabel => 'Withdrawn';
+
+  @override
+  String deleteGoalTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteGoalBody =>
+      'Its savings history goes too. Your ledger doesn\'t change. This can\'t be undone.';
+
+  @override
+  String get showPip => 'Show Pip';
+
+  @override
+  String get showPipHint => 'Your companion on Home and Quest';
+
+  @override
+  String get yourData => 'Your data';
+
+  @override
+  String get dataRow => 'Backup, export and delete';
+
+  @override
+  String get dataIntro =>
+      'Your records are stored only on this device. If you lose it without a backup, they are gone.';
+
+  @override
+  String get backupTitle => 'Encrypted backup';
+
+  @override
+  String get backupBody =>
+      'One file with everything, locked with a passphrase you choose.';
+
+  @override
+  String get createBackup => 'Create backup';
+
+  @override
+  String get restoreBackup => 'Restore backup';
+
+  @override
+  String get spreadsheet => 'Spreadsheet';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvWarning =>
+      'A CSV file is not encrypted. Anyone who opens it can read it.';
+
+  @override
+  String get deleteAll => 'Delete all data';
+
+  @override
+  String get deleteAllHint =>
+      'Removes every record, goal, setting and all XP from this device.';
+
+  @override
+  String get deleteAllTitle => 'Delete everything on this device?';
+
+  @override
+  String get deleteAllBody =>
+      'Records, budgets, goals, settings and XP will be removed. Backups and CSV files you saved elsewhere stay where they are.';
+
+  @override
+  String get deleteAllSure => 'Are you sure?';
+
+  @override
+  String get cannotUndo => 'This can\'t be undone.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get passphraseAgain => 'Passphrase again';
+
+  @override
+  String get passphraseHelp =>
+      'Use a few words you\'ll remember. If you forget it, no one can open the backup.';
+
+  @override
+  String get passphraseAsk => 'Enter the passphrase you chose for this backup.';
+
+  @override
+  String passphraseShort(int count) {
+    return 'Use at least $count characters.';
+  }
+
+  @override
+  String get passphraseEmpty => 'Enter the passphrase.';
+
+  @override
+  String get passphraseDiffers => 'The two don\'t match.';
+
+  @override
+  String get showPassphrase => 'Show passphrase';
+
+  @override
+  String get working => 'Working…';
+
+  @override
+  String get encrypting => 'Encrypting…';
+
+  @override
+  String get checking => 'Checking the backup…';
+
+  @override
+  String get fileSaved => 'File saved';
+
+  @override
+  String get fileFailed =>
+      'That file couldn\'t be saved or opened. Your records are unchanged.';
+
+  @override
+  String get backupUnreadable =>
+      'This isn\'t a backup PocketQuest can read. Your records are unchanged.';
+
+  @override
+  String get backupLocked =>
+      'Wrong passphrase, or the file is damaged. Your records are unchanged.';
+
+  @override
+  String get restoreTitle => 'Replace your records?';
+
+  @override
+  String restoreBody(String date, int entries, int budgets, int goals) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries transactions',
+      one: '1 transaction',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      budgets,
+      locale: localeName,
+      other: '$budgets budgets',
+      one: '1 budget',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      goals,
+      locale: localeName,
+      other: '$goals goals',
+      one: '1 goal',
+    );
+    return 'This backup from $date has $_temp0, $_temp1 and $_temp2. It replaces everything here now.';
+  }
+
+  @override
+  String get replaceRecords => 'Replace';
+
+  @override
+  String get restored => 'Backup restored';
+
+  @override
+  String get appLock => 'App lock';
+
+  @override
+  String get lockOn => 'On';
+
+  @override
+  String get lockOff => 'Off';
+
+  @override
+  String get lockIntro =>
+      'Ask for this phone\'s fingerprint, face or screen lock before showing your ledger.';
+
+  @override
+  String get lockWhen => 'Lock after leaving the app';
+
+  @override
+  String get lockAtOnce => 'Immediately';
+
+  @override
+  String get lockAfterMinute => 'After 1 minute';
+
+  @override
+  String get lockAfter5 => 'After 5 minutes';
+
+  @override
+  String get lockUnavailable =>
+      'Set up a screen lock in your phone settings first.';
+
+  @override
+  String get lockUnchanged => 'App lock was not changed.';
+
+  @override
+  String get lockedTitle => 'PocketQuest is locked';
+
+  @override
+  String get unlock => 'Unlock';
+
+  @override
+  String get unlockReason => 'Unlock PocketQuest';
+
+  @override
+  String get lockLost =>
+      'This phone has no screen lock right now. Set one up in phone settings, then try again.';
+
+  @override
+  String get about => 'Privacy and about';
+
+  @override
+  String version(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutBody =>
+      'PocketQuest records personal expenses and income. It does not hold or transfer money. Virtual XP is not redeemable. Your records are encrypted and stored only on this device.';
+
+  @override
+  String get policyOnline => 'Privacy policy online';
+
+  @override
+  String get support => 'Get help';
+
+  @override
+  String get supportHint => 'Opens a public page. Leave out financial details.';
+
+  @override
+  String get licences => 'Open-source licences';
+
+  @override
+  String get linkFailed => 'The link couldn\'t be opened.';
+
+  @override
+  String get startOver => 'Delete and start again';
+
+  @override
+  String get startOverBody =>
+      'The locked records on this phone will be deleted. If you have a backup, you can restore it afterwards from Settings, Your data.';
 }

@@ -14,6 +14,7 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/state_message.dart';
 import '../../l10n/app_localizations.dart';
 import '../categories/category_icons.dart';
+import '../quest/quest_rules.dart';
 import 'entry_tile.dart';
 import 'ledger_repository.dart';
 
@@ -113,14 +114,19 @@ class _EntryEditorScreenState extends ConsumerState<EntryEditorScreen> {
     );
     setState(() => _saving = true);
     try {
-      await (_old == null
-          ? ledger.addEntry(draft)
-          : ledger.updateEntry(draft, keepTime: sameTime));
+      var earned = false;
+      if (_old == null) {
+        earned = await ledger.addEntry(draft);
+      } else {
+        await ledger.updateEntry(draft, keepTime: sameTime);
+      }
       if (!mounted) return;
       setState(() => _done = true);
       showNotice(context, switch ((_old, _type)) {
-        (null, EntryType.expense) => t.expenseSaved,
-        (null, EntryType.income) => t.incomeSaved,
+        (null, EntryType.expense) =>
+          earned ? t.expenseSavedXp(dailyRecordPoints) : t.expenseSaved,
+        (null, EntryType.income) =>
+          earned ? t.incomeSavedXp(dailyRecordPoints) : t.incomeSaved,
         _ => t.changesSaved,
       });
       WidgetsBinding.instance.addPostFrameCallback((_) {

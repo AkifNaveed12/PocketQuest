@@ -1,12 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/calendar.dart';
 import '../core/database/app_database.dart';
+import '../core/database/tables.dart';
 import '../core/money.dart';
+import '../features/data/data_repository.dart';
+import '../features/goals/goal_repository.dart';
+import '../features/insights/budget_repository.dart';
+import '../features/insights/insights_repository.dart';
 import '../features/ledger/ledger_repository.dart';
+import '../features/quest/quest_repository.dart';
 import '../features/settings/settings_repository.dart';
 
 /// Supplied at startup, once the encrypted ledger is open.
 final databaseProvider = Provider<AppDatabase>(
+  (_) => throw StateError('Ledger is not open'),
+);
+
+/// Deletes the ledger and starts over. Supplied at startup.
+final eraseProvider = Provider<Future<void> Function()>(
   (_) => throw StateError('Ledger is not open'),
 );
 
@@ -41,4 +53,60 @@ final entriesProvider = StreamProvider.autoDispose
     });
 final entryProvider = StreamProvider.autoDispose.family<LedgerRow?, String>(
   (ref, id) => ref.watch(ledgerRepositoryProvider).watchEntry(id),
+);
+
+final insightsRepositoryProvider = Provider(
+  (ref) => InsightsRepository(ref.watch(databaseProvider)),
+);
+final budgetRepositoryProvider = Provider(
+  (ref) => BudgetRepository(ref.watch(databaseProvider)),
+);
+final goalRepositoryProvider = Provider(
+  (ref) => GoalRepository(ref.watch(databaseProvider)),
+);
+final questRepositoryProvider = Provider(
+  (ref) => QuestRepository(ref.watch(databaseProvider)),
+);
+final dataRepositoryProvider = Provider(
+  (ref) => DataRepository(ref.watch(databaseProvider)),
+);
+
+final trendProvider = StreamProvider.autoDispose
+    .family<List<Bucket>, (Period, EntryType)>(
+      (ref, key) =>
+          ref.watch(insightsRepositoryProvider).watchTrend(key.$1, key.$2),
+    );
+final byCategoryProvider = StreamProvider.autoDispose
+    .family<List<CategoryTotal>, (Period, EntryType)>(
+      (ref, key) =>
+          ref.watch(insightsRepositoryProvider).watchByCategory(key.$1, key.$2),
+    );
+
+final budgetsProvider = StreamProvider.autoDispose
+    .family<List<BudgetStatus>, String>(
+      (ref, month) => ref.watch(budgetRepositoryProvider).watchMonth(month),
+    );
+final budgetProvider = StreamProvider.autoDispose.family<BudgetStatus?, String>(
+  (ref, id) => ref.watch(budgetRepositoryProvider).watchBudget(id),
+);
+
+final goalsProvider = StreamProvider.autoDispose(
+  (ref) => ref.watch(goalRepositoryProvider).watchGoals(),
+);
+final goalProvider = StreamProvider.autoDispose.family<GoalStatus?, String>(
+  (ref, id) => ref.watch(goalRepositoryProvider).watchGoal(id),
+);
+final goalEntriesProvider = StreamProvider.autoDispose
+    .family<List<GoalEntry>, String>(
+      (ref, id) => ref.watch(goalRepositoryProvider).watchEntries(id),
+    );
+
+final xpProvider = StreamProvider(
+  (ref) => ref.watch(questRepositoryProvider).watchXp(),
+);
+final habitsProvider = StreamProvider.autoDispose(
+  (ref) => ref.watch(questRepositoryProvider).watchHabits(DateTime.now()),
+);
+final milestonesProvider = StreamProvider.autoDispose(
+  (ref) => ref.watch(questRepositoryProvider).watchMilestones(),
 );

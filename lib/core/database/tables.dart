@@ -8,7 +8,8 @@ enum BudgetScope { overall, category }
 
 enum GoalDirection { contribution, withdrawal }
 
-enum AgeBand { under13, from13to15, from16to17, adult }
+/// Only what the 15+ rule needs.
+enum AgeBand { under15, from15 }
 
 enum ThemeChoice { system, light, dark }
 
