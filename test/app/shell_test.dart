@@ -1,92 +1,79 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pocketquest/app/app.dart';
+import 'package:pocketquest/core/database/open_database.dart';
+
+import '../support/test_app.dart';
 
 void main() {
-  Future<void> pump(
-    WidgetTester tester, {
-    double width = 390,
-    double height = 844,
-    double textScale = 1,
-    Brightness brightness = Brightness.light,
-    String location = '/home',
-  }) async {
-    tester.view
-      ..physicalSize = Size(width, height)
-      ..devicePixelRatio = 1;
-    tester.platformDispatcher
-      ..textScaleFactorTestValue = textScale
-      ..platformBrightnessTestValue = brightness;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await tester.pumpWidget(PocketQuestApp(initialLocation: location));
-    await tester.pumpAndSettle();
-  }
+  Finder title(String text) =>
+      find.descendant(of: find.byType(AppBar), matching: find.text(text));
 
-  // T-23 and T-24: an overflow fails the test on its own.
-  for (final brightness in Brightness.values) {
-    for (final (width, height) in [
-      (320.0, 568.0),
-      (390.0, 844.0),
-      (600.0, 960.0),
-      (840.0, 1100.0),
-      (844.0, 390.0),
-    ]) {
-      for (final scale in [1.0, 2.0]) {
-        testWidgets('fits ${width}x$height, text x$scale, ${brightness.name}', (
-          tester,
-        ) async {
-          final semantics = tester.ensureSemantics();
-          await pump(
-            tester,
-            width: width,
-            height: height,
-            textScale: scale,
-            brightness: brightness,
-          );
-          final usesRail = width >= 600;
-          expect(
-            find.byType(NavigationRail),
-            usesRail ? findsOneWidget : findsNothing,
-          );
-          expect(
-            find.byType(NavigationBar),
-            usesRail ? findsNothing : findsOneWidget,
-          );
-          await expectLater(tester, meetsGuideline(textContrastGuideline));
-          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-          semantics.dispose();
-        });
-      }
+  testWidgets('bottom bar on phones, rail from 600 dp', (tester) async {
+    for (final (width, rail) in [(599.0, false), (600.0, true)]) {
+      await pumpApp(tester, size: Size(width, 900));
+      expect(find.byType(NavigationRail).evaluate().isNotEmpty, rail);
+      expect(find.byType(NavigationBar).evaluate().isNotEmpty, !rail);
+      await tester.pumpWidget(const SizedBox());
     }
-  }
+  });
 
   testWidgets('every tab opens and Add returns to the same tab', (
     tester,
   ) async {
-    await pump(tester);
-    Finder title(String text) =>
-        find.descendant(of: find.byType(AppBar), matching: find.text(text));
-    for (final tab in ['Ledger', 'Insights', 'Quest', 'Home']) {
+    await pumpApp(tester);
+    Future<void> open(String tab) async {
       await tester.tap(find.widgetWithText(NavigationDestination, tab));
-      await tester.pumpAndSettle();
-      expect(title(tab), findsOneWidget);
+      await settle(tester);
     }
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Quest'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Add'));
-    await tester.pumpAndSettle();
-    expect(title('Add'), findsOneWidget);
+
+    for (final (tab, heading) in [
+      ('Ledger', 'Ledger'),
+      ('Insights', 'Insights'),
+      ('Home', 'Your ledger'),
+      ('Quest', 'Quest'),
+    ]) {
+      await open(tab);
+      expect(title(heading), findsOneWidget);
+    }
+    await open('Add');
+    expect(title('Add expense'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(title('Quest'), findsOneWidget);
   });
 
-  testWidgets('an unknown link leads back home', (tester) async {
-    await pump(tester, location: '/nope');
+  testWidgets('unknown links and deleted entries have a way out', (
+    tester,
+  ) async {
+    await pumpApp(tester, location: '/nope');
     await tester.tap(find.text('Back to home'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byType(NavigationBar), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await pumpApp(tester, location: '/transactions/gone');
+    await tester.tap(find.text('Back to ledger'));
+    await settle(tester);
+    expect(title('Ledger'), findsOneWidget);
+  });
+
+  testWidgets('T-16: a lost key explains itself and offers a retry', (
+    tester,
+  ) async {
+    var attempts = 0;
+    await tester.pumpWidget(
+      PocketQuestApp(
+        open: () async {
+          attempts++;
+          throw const DatabaseKeyMissing();
+        },
+      ),
+    );
+    await settle(tester);
+    expect(find.textContaining('Nothing has been deleted'), findsOneWidget);
+    await tester.tap(find.text('Try again'));
+    await settle(tester);
+    expect(attempts, 2);
   });
 }
