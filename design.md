@@ -5,7 +5,7 @@
 
 ## 1. Creative direction
 ### Brand
-PocketQuest — *Make every rupee count.* A polished private money journal: clean and calm like a premium finance app, warm and motivating like a habit tracker. It should not look like a banking app, game of chance, or a childish toy.
+PocketQuest — *Make every coin count.* A polished private money journal: clean and calm like a premium finance app, warm and motivating like a habit tracker. It should not look like a banking app, game of chance, or a childish toy.
 
 The supplied reference image shows three white mobile screens with a lavender gradient balance area, modular summary cards, a multicolored donut report, goal-progress cards and a prominent add control. Use these **general visual principles**: clear hierarchy, generous whitespace, high-contrast numeric typography, rounded cards, pastel category accents and visual analytics. Do **not** recreate the reference's exact screen layout, iconography, typography, branding, artwork, wording or card arrangement. PocketQuest has its own hierarchy, navigation, data model and original character.
 
@@ -159,7 +159,7 @@ flowchart TD
 | S19 | Data & export | /settings/data | Export / backup / restore / delete |
 | S20 | Privacy & about | /settings/about | Read policy / contact support |
 | S21 | App lock settings | /settings/lock | Enable/change lock; OS unlock overlay |
-| S22 | Neutral age screen | /age (first launch, and yearly) | Continue |
+| S22 | Neutral age screen | /age (first launch), /too-young | Continue |
 | S23 | Login (inactive) | /settings/account/login | Back |
 | S24 | Sign Up (inactive) | /settings/account/sign-up | Back |
 | S25 | Forgot Password (inactive) | /settings/account/forgot-password | Back |
@@ -178,7 +178,7 @@ S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail
 ### S02 — Onboarding
 - **Purpose:** Explain what the manual tracker does.
 - **Layout:** Three swipeable page states under one screen: (1) record your income/expenses, (2) understand patterns and notes, (3) grow Pip with virtual XP. One original illustration per state, headline, 1–2 concise lines, pagination dots, Next button, Skip.
-- **Copy:** “Make every rupee count.” “Remember where it went.” “Small habits, big progress.” Clarify no banking: “Record your money manually. No bank connection or account needed.”
+- **Copy:** “Make every coin count.” “Remember where it went.” “Small habits, big progress.” Clarify no banking: “Record your money manually. No bank connection or account needed.”
 - **Behavior:** Continue/skip -> S03; shown after S22; stored completion after setup, revisit via Settings only if desired.
 - **Flutter:** PageView, accessible page indicator and buttons, SafeArea, scroll if large text; no auto-advance.
 - **Acceptance:** Offline, all buttons work, no mandatory personal info, original art and accessible descriptions.
@@ -288,7 +288,7 @@ S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail
 - **Layout:** “Your data” card with local storage disclosure; actions Export CSV, Create encrypted backup, Restore encrypted backup; explicit safety information on portable files and cloud-disabled state. Separate destructive area “Delete all local data.”
 - **Flows:** CSV: choose scope/period or all, warning readable file, OS share/save. Backup: prompt user passphrase + confirmation, strength/help, secure file save, reminder forgotten passphrase cannot restore. Restore: select OS file, enter passphrase, validate, preview counts/version/date, confirm replace, result. Delete all: show consequences and external copies caveat; explicit confirmation and final action.
 - **Error:** Invalid/corrupt/oversized file, wrong passphrase, cancellation, lack of storage, migration failure; preserve original data and clear sensitive input.
-- **Flutter:** OS file picker/share_plus, modal confirmations, secure TextFormField obscureText, progress indicator, typed errors. No broad storage permissions.
+- **Flutter:** OS file picker, modal confirmations, secure TextFormField obscureText, progress indicator, typed errors. No broad storage permissions.
 - **Acceptance:** User-initiated only; no silent upload/no plaintext secret; local deletion complete as specified; privacy warnings accurate.
 
 ### S20 — Privacy & About
@@ -304,10 +304,10 @@ S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail
 - **Acceptance:** Lock when returning based on setting, cold launch, process restart, deep link/retry; no private dashboard before unlock. App lock is not advertised as DB encryption.
 
 ### S22 — Neutral age screen
-- **Purpose:** Learn the age band without encouraging a false answer. Runs before onboarding and again after 12 months.
-- **Layout:** Heading “When were you born?”, one line “We only keep your age group, and only on this device.”, a Month and a Year field, Continue. Plain and calm: no Pip, no reward, no colour cue.
+- **Purpose:** Learn the age band without encouraging a false answer. Runs before onboarding. Someone under 15 is asked again after 12 months.
+- **Layout:** Heading “When were you born?”, one line “We don't save your birth date, and your answer stays on this device.”, a Month and a Year field, Continue. Plain and calm: no Pip, no reward, no colour cue.
 - **Neutrality:** Nothing preselected, no minimum age shown, no “you must be…” text, no different outcome announced. The year list covers all plausible years and does not open at a particular age.
-- **Behaviour:** Convert to a band, store band and date, discard month and year. When a band would be ambiguous within the birth month, use the younger band. Every band continues to the same onboarding.
+- **Behaviour:** Convert to a band, store band and date, discard month and year. When a band would be ambiguous within the birth month, use the younger band. 15 and over continues to onboarding. Under 15 sees “PocketQuest isn't available for you yet”, with no age stated.
 - **Flutter:** Two DropdownMenu fields, inline error text, 48 dp targets, works at 200% text.
 - **Acceptance:** No network call; the entered date is not in the database, logs or backup; future or empty input is rejected with neutral wording; Back cannot skip the screen.
 
@@ -444,7 +444,6 @@ Implement using adaptive constraints rather than fixed ASCII proportions.
 ## 9. UX behavior and supporting overlays
 - **Amount validation:** "Enter an amount greater than zero." "Use up to 2 decimal places for PKR." Do not accept invalid silently. If amount exceeds app's safe range, show explicit error.
 - **Copy budgets:** “January already has 3 budgets. Keep yours and add only the missing ones?” Replacing needs its own explicit choice.
-- **Under 13:** support and external links show “Ask a grown-up to help with this” in place of the link.
 - **Unsaved draft:** “Discard unsaved changes?” Cancel keeps form, discard navigates.
 - **Delete transaction:** “Delete this expense?” Mention amount/name and ledger effect; confirmation.
 - **Save success:** brief accessible “Expense saved”/“Income saved”; XP only if actually earned; user returns to intended route. No long animation.
