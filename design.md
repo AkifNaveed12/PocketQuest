@@ -1,7 +1,7 @@
 # PocketQuest — Complete UI/UX & Design System
-**Version:** 1.0 | **Date:** 28 December 2026 | **Status:** Original design specification for Flutter implementation  
+**Version:** 1.1 | **Date:** 28 December 2026 | **Status:** Updated to the approved plan  
 **Related:** [Idea.md](Idea.md) (scope/rules), [planning.md](planning.md) (architecture, pubspec, security, release).  
-**Target:** Android-first; adaptive phone/tablet, portrait/landscape, accessible light/dark/system theme. 21 primary screen concepts plus modal and operational states. All example data is synthetic.
+**Target:** Android-first; adaptive phone/tablet, portrait/landscape, accessible light/dark/system theme. 25 primary screen concepts plus modal and operational states. All example data is synthetic.
 
 ## 1. Creative direction
 ### Brand
@@ -51,9 +51,11 @@ Use semantic roles, not raw colors scattered across widgets. The following is a 
 | danger | #B43B56 | #FFA8B8 | Destructive actions/errors |
 | disabled | #B0A9BF | #777086 | Disabled controls (clear state) |
 | chartFood | #6E59E0 | #B6AAFF | Food category series |
-| chartTransport | #25A886 | #7FE0BC | Transport series |
-| chartEducation | #F0AF4C | #FFD38B | Education series |
-| chartOther | #A99CD6 | #9487CA | Other/category series |
+| chartTransport | #1B8A6D | #7FE0BC | Transport series |
+| chartEducation | #B87414 | #FFD38B | Education series |
+| chartOther | #8474BD | #9487CA | Other/category series |
+
+Light chart colours were darkened in 1.1: the first versions measured 2.99, 1.92 and 2.50:1 on white, under the 3:1 minimum for graphics. The new ones measure 4.28, 3.79 and 4.03:1. The donut draws the three largest categories plus “Other”; the list beneath it shows every category with its exact amount. `outline` is decorative only (1.27:1), so input fields use a filled surface with an onSurfaceVariant border.
 
 Rules: normal text contrast target >=4.5:1 and large text >=3:1 (WCAG AA goal); check actual background, focus rings and interactive marks. Chart segments have labels/legend and amounts, not color alone. Red/green status includes signs and labels. Use a strong color for important alerts, soft container backgrounds for categories. Avoid pure black/white over large areas in dark mode except high-contrast necessary text.
 
@@ -103,7 +105,8 @@ The four persistent destinations share a stateful shell; center Add opens a moda
 ```mermaid
 flowchart TD
   A[Splash and secure bootstrap] --> B{First launch?}
-  B -->|Yes| C[Onboarding]
+  B -->|Yes| AG[Neutral age screen]
+  AG --> C[Onboarding]
   C --> D[Local setup]
   D --> H[Home]
   B -->|No| L{App lock enabled?}
@@ -127,9 +130,12 @@ flowchart TD
   S --> DA[Data & export]
   S --> P[Privacy & about]
   S --> AL[App lock settings]
+  S --> LO[Login - inactive]
+  LO --> SU[Sign up - inactive]
+  LO --> FP[Forgot password - inactive]
 ```
 
-### Complete route inventory (21 screens)
+### Complete route inventory (25 screens)
 | ID | Screen | Route/state | Primary action |
 |---|---|---|---|
 | S01 | Splash | /splash (bootstrap) | Automatic route, retry if safe failure |
@@ -153,6 +159,10 @@ flowchart TD
 | S19 | Data & export | /settings/data | Export / backup / restore / delete |
 | S20 | Privacy & about | /settings/about | Read policy / contact support |
 | S21 | App lock settings | /settings/lock | Enable/change lock; OS unlock overlay |
+| S22 | Neutral age screen | /age (first launch, and yearly) | Continue |
+| S23 | Login (inactive) | /settings/account/login | Back |
+| S24 | Sign Up (inactive) | /settings/account/sign-up | Back |
+| S25 | Forgot Password (inactive) | /settings/account/forgot-password | Back |
 
 S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail/edit variants; keep route behavior correct and do not inflate independent code. S01 auto-routes; global actual unlock prompt is separate supporting state, not an account-login screen.
 
@@ -169,12 +179,12 @@ S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail
 - **Purpose:** Explain what the manual tracker does.
 - **Layout:** Three swipeable page states under one screen: (1) record your income/expenses, (2) understand patterns and notes, (3) grow Pip with virtual XP. One original illustration per state, headline, 1–2 concise lines, pagination dots, Next button, Skip.
 - **Copy:** “Make every rupee count.” “Remember where it went.” “Small habits, big progress.” Clarify no banking: “Record your money manually. No bank connection or account needed.”
-- **Behavior:** Continue/skip -> S03; stored completion after setup, revisit via Settings only if desired.
+- **Behavior:** Continue/skip -> S03; shown after S22; stored completion after setup, revisit via Settings only if desired.
 - **Flutter:** PageView, accessible page indicator and buttons, SafeArea, scroll if large text; no auto-advance.
 - **Acceptance:** Offline, all buttons work, no mandatory personal info, original art and accessible descriptions.
 
 ### S03 — Local setup & local profile
-- **Layout:** Simple header “Make it yours”; optional display name, a currency selector (PKR default; tested alternatives only), optional starting balance, theme preference if space. Info surface “Your records stay on this device.” Primary “Start my quest”.
+- **Layout:** Simple header “Make it yours”; optional display name, a currency selector (PKR default, USD, GBP, EUR), optional starting balance, theme preference if space. Info surface “Your records stay on this device.” Primary “Start my quest”.
 - **Form:** Currency required; name optional; starting balance zero if blank, signed amount if explicitly chosen; validate precision. Initial setup edit variant permits name/theme change but protects currency from change once monetary entries exist. If user wants currency change after data recorded, explain limitations rather than mislabeling data.
 - **Flutter:** Form, TextFormField, DropdownMenu or modal picker, typed controller. Keyboard next/done.
 - **Acceptance:** No email, phone, password, sign-in, Supabase request. Correct default and readable invalid state.
@@ -232,7 +242,9 @@ S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail
 
 ### S12 — Budgets overview
 - **Layout:** Header “Budgets” month selector + Add; summary hero = overall monthly limit, amount used, remaining/over. Category budget cards with icon, limit, spend, remaining and progress; optional status “Over budget” with amount. No double count overall and category budgets.
+- **Copy Last Month's Budget:** secondary button under the month selector; on an empty month it is the main action beside “Create budget”. If the month already has budgets, a dialog says what will happen (“3 budgets already exist in January”) with “Keep mine and add the missing ones” (default), “Replace matching budgets” and Cancel. Success message: “4 budgets copied. No transactions were added.” Disabled with the reason when last month has none.
 - **Example:** Overall limit 10,000; spent 6,550 (65.5%); remaining 3,450. Food budget 4,000, used 2,750, remaining 1,250. Distinct “Overall” and “Category budgets” groups.
+- **Copy states:** nothing to copy, copy in progress (button disabled), partial copy naming skipped archived categories, storage error with nothing changed.
 - **States:** No overall budget -> create CTA, not fake zero limit; empty category list -> Add category budget. Archived past-month budgets under appropriate period.
 - **Flutter:** LinearProgressIndicator with semantics and exact labels; query by period; BudgetCard.
 - **Acceptance:** Overspent shows negative remainder/over-by amount; no gambling/financial-services language.
@@ -269,7 +281,8 @@ S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail
 - **Layout:** Local profile card (name optional, “Local profile”; no email/login), grouped preferences: Appearance (Light/Dark/System), Currency (locked when data exists with explanation), Categories, Companion visibility, optional language if actually supported; Privacy and data group -> S19, S20, S21.
 - **Behavior:** Theme applies instantly, saved; OS credential lock settings managed in S21; all rows with clear labels and chevron/toggle. App version footer from package info.
 - **Flutter:** ListTile, SwitchListTile, RadioListTile dialog, theme provider.
-- **Acceptance:** All settings persist offline and after restart; no unavailable sign-in/account/delete account link.
+- **Account row:** “Account: not available in this version” opens S23. No badge, prompt or reminder ever pushes it.
+- **Acceptance:** All settings persist offline and after restart; the account row states plainly that accounts are unavailable.
 
 ### S19 — Data & export
 - **Layout:** “Your data” card with local storage disclosure; actions Export CSV, Create encrypted backup, Restore encrypted backup; explicit safety information on portable files and cloud-disabled state. Separate destructive area “Delete all local data.”
@@ -289,6 +302,22 @@ S05/S06/S09 share transaction editor components, S13 and S15 reuse create/detail
 - **Behavior:** Enable only after OS auth success, disable/change requires existing verified credential when appropriate; use supported PIN/pattern/biometric flow; cancellation stays locked; no raw stored PIN. Unsupported device shows why unavailable; cannot silently bypass if already configured and auth fails. Safe recovery plan documented.
 - **Flutter:** local_auth, app lifecycle observer, route guard, prevent hidden-route leaks; platform-specific native config and tests.
 - **Acceptance:** Lock when returning based on setting, cold launch, process restart, deep link/retry; no private dashboard before unlock. App lock is not advertised as DB encryption.
+
+### S22 — Neutral age screen
+- **Purpose:** Learn the age band without encouraging a false answer. Runs before onboarding and again after 12 months.
+- **Layout:** Heading “When were you born?”, one line “We only keep your age group, and only on this device.”, a Month and a Year field, Continue. Plain and calm: no Pip, no reward, no colour cue.
+- **Neutrality:** Nothing preselected, no minimum age shown, no “you must be…” text, no different outcome announced. The year list covers all plausible years and does not open at a particular age.
+- **Behaviour:** Convert to a band, store band and date, discard month and year. When a band would be ambiguous within the birth month, use the younger band. Every band continues to the same onboarding.
+- **Flutter:** Two DropdownMenu fields, inline error text, 48 dp targets, works at 200% text.
+- **Acceptance:** No network call; the entered date is not in the database, logs or backup; future or empty input is rejected with neutral wording; Back cannot skip the screen.
+
+### S23–S25 — Login, Sign Up, Forgot Password (inactive in V1)
+- **Purpose:** Show the planned account flow without operating it. Reached only from Settings; never shown at launch and never blocking.
+- **Layout:** A notice first: “Accounts are not available in this version. Your records are stored on this device only.” Below it the planned form: S23 email, password, Log in, links to S24 and S25; S24 email, password, confirm password, Create account; S25 email, Send reset link. An enabled “Back to settings” button closes each screen.
+- **Behaviour:** Fields and submit buttons are disabled, so no credential can be typed. No controller stores text, no autofill hints, no fake loading or success. Links between the three screens and Back work. The notice comes first in the TalkBack order.
+- **Under 18:** The same screens. The later active version stays closed to under-18 users until a parental-consent flow is approved.
+- **Flutter:** One shared form scaffold with three field lists; TextField(enabled: false), FilledButton(onPressed: null).
+- **Acceptance:** Tapping or pasting into any field changes nothing; no text claims an account, sign-in or email; disabled text still meets 4.5:1 because the screen is meant to be read.
 
 ## 7. Reusable component library and Flutter mapping
 Create a cohesive Material 3 theme and reusable semantic widgets. Avoid oversized generic component abstraction; extract after repeated usage. Choose actual Flutter widgets rather than drawing inaccessible controls.
@@ -414,6 +443,8 @@ Implement using adaptive constraints rather than fixed ASCII proportions.
 
 ## 9. UX behavior and supporting overlays
 - **Amount validation:** "Enter an amount greater than zero." "Use up to 2 decimal places for PKR." Do not accept invalid silently. If amount exceeds app's safe range, show explicit error.
+- **Copy budgets:** “January already has 3 budgets. Keep yours and add only the missing ones?” Replacing needs its own explicit choice.
+- **Under 13:** support and external links show “Ask a grown-up to help with this” in place of the link.
 - **Unsaved draft:** “Discard unsaved changes?” Cancel keeps form, discard navigates.
 - **Delete transaction:** “Delete this expense?” Mention amount/name and ledger effect; confirmation.
 - **Save success:** brief accessible “Expense saved”/“Income saved”; XP only if actually earned; user returns to intended route. No long animation.
@@ -444,7 +475,7 @@ Create approved original artwork; these are asset specifications, not generated 
 | Fonts | assets/fonts/*.ttf + license | Licensed and locally bundled; test weights |
 | Play listing | docs/release/store-assets/ | Actual app screenshots, original feature graphic, icon; check Play current sizes |
 
-Store screenshots should be captured from final functioning build with synthetic transactions: Home, Add expense with notes, Ledger, Insights chart, Savings, Quest; optionally dark mode. Do not submit a UI concept screenshot as proof of implemented functionality. Avoid personal identity or real records. Feature graphic uses original icon and simple product benefit; no misleading rewards or output claims. No protected brand/art from reference image.
+Store screenshots should be captured from final functioning build with synthetic transactions: Home, Add expense with notes, Ledger, Insights chart, Savings, Quest; optionally dark mode. Do not submit a UI concept screenshot as proof of implemented functionality. Avoid personal identity or real records. The app is for all ages, so listing art must be suitable for children without presenting the app as made mainly for under-13s. Feature graphic uses original icon and simple product benefit; no misleading rewards or output claims. No protected brand/art from reference image.
 
 ## 11. Design skills and handoff workflow
 1. UX designer reads Idea.md for actual ledger/savings/XP behavior; builds information architecture and route flow.
@@ -453,20 +484,20 @@ Store screenshots should be captured from final functioning build with synthetic
 4. Character/illustration skill: original Pip concept, review palette/silhouette, icon, onboarding and static/reduced motion states; source/license tracker; not a copy of any existing app mascot.
 5. Flutter engineering skill: translate into responsive widgets with ThemeData/ThemeExtension, semantic components and stable data binding; never convert flattened screenshot into UI.
 6. Accessibility skill: contrast, TalkBack/focus, 48 dp targets, 200% font, charts and reduced motion; record results.
-7. QA skill: screenshot/golden and actual device check for every S01–S21 and operational states; verify correct finance values, OS auth, keyboard and persistence.
+7. QA skill: screenshot/golden and actual device check for every S01–S25 and operational states; verify correct finance values, OS auth, keyboard and persistence.
 8. Handoff skill: annotates route ID, component mapping, token, layout constraints, provider/repository, states, content copy, accessibility semantics, and acceptance test. Keep versioned design spec aligned with implementation changes. No new feature outside scope without owner approval.
 
 ### Figma board structure (if requested later)
 - 00 Foundations (color/style tokens, text, spacing, accessibility)
 - 01 Components (variants, form controls, status, chart/goal/XP)
-- 02 Compact screens (S01–S21)
+- 02 Compact screens (S01–S25)
 - 03 Dark screens (all supported routes)
 - 04 Responsive layouts (Home, Ledger, Insights, form, Settings)
 - 05 Flows & overlays (onboarding, expense, edit, restore, lock, errors)
 - 06 Assets & handoff (original art, specs, license source, store assets)
 
 ## 12. Design review checklist
-- [ ] All 21 screen routes implemented or explicitly approved scope removed; connected navigation, real data and error handling.
+- [ ] All 25 screen routes implemented or explicitly approved scope removed; connected navigation, real data and error handling.
 - [ ] All visual components use approved tokens and typography; no copied screenshot/layout/assets.
 - [ ] Sample values internally consistent; real calculations exact and integer-based.
 - [ ] Empty/filtered/invalid/loading/disabled/error/success/dirty/destructive/locked states tested.
