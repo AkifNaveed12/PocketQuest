@@ -212,7 +212,7 @@ void main() {
       await ledger.close();
       await deleteLedger(file, keys);
       expect(folder.listSync(), isEmpty);
-    expect(keys.key, isNull);
+      expect(keys.key, isNull);
       ledger = await openLedger(file, keys);
       expect(await ledger.select(ledger.transactions).get(), isEmpty);
       expect(keys.key, isNot(oldKey));
