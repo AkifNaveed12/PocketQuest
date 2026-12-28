@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app/app.dart';
+import 'core/database/open_database.dart';
 
 void main() {
   LicenseRegistry.addLicense(() async* {
@@ -10,5 +11,10 @@ void main() {
       'Plus Jakarta Sans',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
-  runApp(const PocketQuestApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    PocketQuestApp(
+      open: () async => openLedger(await ledgerFile(), const SecureKeyStore()),
+    ),
+  );
 }
