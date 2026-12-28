@@ -27,10 +27,10 @@ abstract interface class KeyStore {
 }
 
 class SecureKeyStore implements KeyStore {
-  const SecureKeyStore();
+  const SecureKeyStore({this._name = 'ledger_db_key'});
 
   static const _storage = FlutterSecureStorage();
-  static const _name = 'ledger_db_key';
+  final String _name;
 
   @override
   Future<String?> read() => _storage.read(key: _name);
