@@ -67,6 +67,16 @@ void main() {
     expect(lock.locked, isTrue);
   });
 
+  test('T-17: a half return does not restart the time away', () async {
+    await start(60);
+    go(_leave);
+    now = now.add(const Duration(seconds: 60));
+    go([AppLifecycleState.hidden, AppLifecycleState.inactive]);
+    go([AppLifecycleState.hidden, AppLifecycleState.paused]);
+    go(_return);
+    expect(lock.locked, isTrue);
+  });
+
   test('T-17: a clock moved backwards locks', () async {
     await start(300);
     go(_leave);

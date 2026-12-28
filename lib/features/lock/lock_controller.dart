@@ -78,7 +78,7 @@ class LockController extends ChangeNotifier with WidgetsBindingObserver {
     // Android also reports hidden on the way back, straight after paused.
     if (state == AppLifecycleState.hidden &&
         _state != AppLifecycleState.paused) {
-      _leftAt = now();
+      _leftAt ??= now();
     }
     _state = state;
     _lockIfAwayTooLong();
