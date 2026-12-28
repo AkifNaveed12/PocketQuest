@@ -11,18 +11,30 @@ import 'package:pocketquest/core/database/tables.dart';
 import '../support/test_app.dart';
 
 void main() {
-  /// Presses Android's Back. Returns whether the app asked Android to close it.
+  late bool handlesBack;
+  setUp(() {
+    handlesBack = false;
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    // Flutter reports to Android only while in front.
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+          handlesBack = call.arguments as bool;
+        }
+        return null;
+      },
+    );
+  });
+
+  /// Presses Back as Android 13 and later do: Flutter is asked only if it said it would handle it.
+  /// Returns whether Android closed the app.
   Future<bool> back(WidgetTester tester) async {
-    var closed = false;
-    final messenger = tester.binding.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'SystemNavigator.pop') closed = true;
-      return null;
-    });
+    if (!handlesBack) return true;
     await tester.binding.handlePopRoute();
     await settle(tester);
-    messenger.setMockMethodCallHandler(SystemChannels.platform, null);
-    return closed;
+    return false;
   }
 
   int tab(WidgetTester tester) =>

@@ -41,7 +41,16 @@ class AppShell extends ConsumerWidget {
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) shell.goBranch(0);
     },
-    child: _tabs(context, ref),
+    // Each tab's own navigator reports that it has nothing to pop. Unanswered, Android would
+    // close the app without asking.
+    child: NotificationListener<NavigationNotification>(
+      onNotification: (n) {
+        if (n.canHandlePop || shell.currentIndex == 0) return false;
+        const NavigationNotification(canHandlePop: true).dispatch(context);
+        return true;
+      },
+      child: _tabs(context, ref),
+    ),
   );
 
   Widget _tabs(BuildContext context, WidgetRef ref) {
